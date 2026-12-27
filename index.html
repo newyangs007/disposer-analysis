@@ -625,6 +625,54 @@ tr.grow:hover > *{background:var(--surface-2)}tr.grow.open > *{background:var(--
 .glg .todo{background:#9fc6c8}.glg .doing{background:var(--accent)}.glg .done{background:var(--ink-3)}.glg .late{background:var(--warn)}.glg .today{background:rgba(13,92,99,.15)}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:all .2s;z-index:100}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* WBS */
+.wbs-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface);-webkit-overflow-scrolling:touch}
+.wbs{--lw:470px;position:relative;min-width:1200px}
+.wr{display:grid;grid-template-columns:var(--lw) 1fr;min-height:34px;border-bottom:1px solid var(--line)}
+.wl{position:sticky;left:0;z-index:2;background:var(--surface);display:grid;grid-template-columns:22px 46px minmax(0,1fr) 82px 70px;align-items:center;gap:6px;padding:0 10px;border-right:1px solid var(--line);font-size:12.5px}
+.wt{position:relative;overflow:hidden}
+.wn{font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
+.wtx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.wd{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);text-align:right}
+.wp{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}.wp i{display:block;height:5px;border-radius:3px;background:var(--accent);max-width:100%}
+.wp{background:linear-gradient(var(--surface-2),var(--surface-2)) no-repeat left center/calc(100% - 30px) 5px;border-radius:3px}
+.wp em{font-style:normal;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-2);width:28px;text-align:right}
+.wpH{font-size:11px;color:var(--ink-3);text-align:right}
+.wh{position:sticky;top:0;z-index:4;min-height:48px;background:var(--surface-2)}
+.wh .wl{background:var(--surface-2);font-weight:700}
+.wh .wt{background:var(--surface-2)}
+.mh,.wk{position:relative;height:24px}
+.mh span{position:absolute;top:0;height:24px;line-height:24px;padding-left:6px;font-size:12px;font-weight:800;border-left:1px solid var(--line);white-space:nowrap}
+.wk span{position:absolute;top:4px;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);transform:translateX(2px)}
+.mline{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.wline{position:absolute;top:0;bottom:0;width:1px;background:var(--line);opacity:.45}
+.hband{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(45deg,rgba(0,0,0,.05),rgba(0,0,0,.05) 3px,transparent 3px,transparent 6px)}
+.wr.l0 > *{background:var(--surface-2)}.wr.l0 .wtx{font-size:13.5px}
+.wr.l1 .wl{padding-left:22px}.wr.l1 .wtx{color:var(--accent)}
+.wr.l2 .wl{padding-left:30px}
+.wr.l2:hover > *{background:var(--surface-2)}.wr.l2.open > *{background:var(--accent-soft)}
+.wr.l2.late .wl{box-shadow:inset 3px 0 0 var(--warn)}
+.wt-g{border:0;background:none;cursor:pointer;font-size:12px;color:var(--ink-2);padding:0;width:18px}
+.tn2{border:0;background:none;padding:0;font:inherit;cursor:pointer;color:var(--ink)}.tn2:hover{color:var(--accent);text-decoration:underline}
+.kk{font-style:normal;font-size:9.5px;font-weight:800;background:var(--accent);color:#fff;border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:1px}
+.wr.l2.done .tn2{color:var(--ink-3);text-decoration:line-through}
+.sb{position:absolute;top:50%;transform:translateY(-50%);border-radius:4px;overflow:hidden}
+.sb i{display:block;height:100%}
+.l0b{height:10px;background:#c9ced3}.l0b i{background:var(--ink)}
+.l1b{height:8px;background:var(--accent-soft)}.l1b i{background:var(--accent)}
+.tb{position:absolute;top:50%;transform:translateY(-50%);height:16px;border:0;border-radius:5px;cursor:pointer;font-size:10px;font-weight:800;color:#fff;padding:0;min-width:6px}
+.tb.todo{background:#9fc6c8}.tb.doing{background:var(--accent)}.tb.done{background:var(--ink-3)}.tb.late{background:var(--warn)}
+.tb.key{box-shadow:inset 0 0 0 2px var(--ink)}
+.tb:hover{filter:brightness(1.08);box-shadow:0 0 0 3px var(--accent-soft)}
+.msd{position:absolute;top:50%;transform:translate(-50%,-50%);border:0;background:none;cursor:pointer;font-size:15px;color:var(--accent);padding:0}
+.msd.done{color:var(--ink-3)}
+.tnote{position:absolute;top:50%;transform:translateY(-50%);font-size:10.5px;color:var(--ink-3);white-space:nowrap;pointer-events:none}
+.wedit .wfull{grid-column:1/3;position:static;border-right:0;display:block;padding:4px 30px;background:var(--accent-soft)}
+.today{position:absolute;top:0;bottom:0;left:calc(var(--lw) + (100% - var(--lw)) * var(--tp) / 100);border-left:1.5px solid #e5484d;z-index:5;pointer-events:none}
+.today span{position:absolute;top:1px;left:0;transform:translateX(-50%);background:#e5484d;color:#fff;font-size:10px;font-weight:800;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.glg .tl{background:#e5484d;width:3px!important}.glg .hb{background:repeating-linear-gradient(45deg,rgba(0,0,0,.18),rgba(0,0,0,.18) 2px,transparent 2px,transparent 4px)}
+@media (max-width:760px){.wbs{--lw:200px;min-width:860px}.wl{grid-template-columns:22px minmax(0,1fr) 50px;padding:0 6px}.wl .wn,.wl .wd,.wl .wp,.wl .wpH{display:none}.wr.l1 .wl,.wr.l2 .wl{padding-left:10px}.wr.l2 .tag{font-size:10px;padding:1px 5px}.kk{display:none}}
 </style>
 </head>
 <body>
@@ -838,7 +886,7 @@ tr.grow:hover > *{background:var(--surface-2)}tr.grow.open > *{background:var(--
 </section>
 
 <section id="l-cal">
-  <div class="sec-head"><span class="ix">P5 · 일정</span><h2>출시 실행 일정 · 진행 관리</h2><p class="fine">월·분야를 누르면 해당 업무만 · 체크하면 완료 · 날짜를 바꾸면 바로 반영</p></div>
+  <div class="sec-head"><span class="ix">P5 · 일정</span><h2>출시 실행 일정 (WBS)</h2><p class="fine">빨간 선 = 오늘 · ▾ 누르면 접기/펼치기 · 업무명·막대를 누르면 날짜 수정 · 체크하면 완료</p></div>
   <div class="alert"><span class="ai">!</span><div><b>제품 준비 3월 말~4월 1주 → 사전판매(3월 2~3주)는 ‘예약 판매’</b><small>출고일(4월 1~2주) 명시 · 촬영(1월 중순) → PDP 확정(3/5) 설 포함 약 6주 · 인증이 3월 전 없으면 보조금 시즌을 놓침</small></div></div>
   <div class="calkpi mt" id="calKpi"></div>
   <div class="calctl">
@@ -1583,7 +1631,7 @@ const iso=md=>{const [m,d]=md.split('/').map(Number);return `${m===12?2026:2027}
 const TASKS=[];GANTT.forEach(([cat,rows])=>rows.forEach((r,i)=>TASKS.push({id:cat+'-'+i,cat,top:TOPS.find(t=>t[2].includes(cat))[0],name:r[0],s0:iso(r[1]),e0:iso(r[2]),kind:r[3]||'',note:r[4]||'',done0:r[3]==='done'})));
 const CALKEY='launchPlanCal.v1';
 let CALS={};try{CALS=JSON.parse(localStorage.getItem(CALKEY)||'{}')||{};}catch(e){CALS={};}
-const CV={m:'all',top:'all',cat:'all',st:'all',view:'list',open:null};
+const CV={m:'all',top:'all',cat:'all',st:'all',view:'wbs',open:null};
 const tS=t=>(CALS[t.id]&&CALS[t.id].s)||t.s0,tE=t=>(CALS[t.id]&&CALS[t.id].e)||t.e0,tD=t=>CALS[t.id]&&'d' in CALS[t.id]?CALS[t.id].d:t.done0;
 const dt=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);};
 const TODAY=(()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate());})();
@@ -1607,30 +1655,49 @@ function renderCal(){
  const subs=CV.top==='all'?[]:TOPS.find(t=>t[0]===CV.top)[2];
  $('calSub').innerHTML=subs.length?`<span class="cl">세부</span><button data-ccat="all" class="${CV.cat==='all'?'on':''}">전체</button>`+subs.map(c=>`<button data-ccat="${c}" class="${CV.cat===c?'on':''}">${c}<small>${all.filter(t=>t.cat===c&&inMonth(t,CV.m)).length}</small></button>`).join(''):'';
  $('calSub').hidden=!subs.length;
- $('calView').innerHTML=[['list','목록'],['gantt','간트']].map(([k,l])=>`<button data-cview="${k}" class="${CV.view===k?'on':''}">${l}</button>`).join('');
+ $('calView').innerHTML=[['wbs','WBS'],['list','목록']].map(([k,l])=>`<button data-cview="${k}" class="${CV.view===k?'on':''}">${l}</button>`).join('');
  const rows=calRows();
  const ttl=[CV.m==='all'?'전체 기간':`${CV.m.split('-')[1]}월`,CV.top==='all'?'모든 분야':TOPS.find(t=>t[0]===CV.top)[1]+(CV.cat!=='all'?' › '+CV.cat:''),CV.st==='all'?'':STL[CV.st][0]].filter(Boolean).join(' · ');
  $('calTitle').innerHTML=`<b>${ttl}</b><span>${rows.length}건</span>${(CV.m!=='all'||CV.top!=='all'||CV.st!=='all')?'<button data-cclear="1">필터 해제 ✕</button>':''}`;
- $('calBody').innerHTML=rows.length?(CV.view==='list'?calList(rows):calGantt(rows)):'<div class="empty">조건에 맞는 업무가 없습니다</div>';
+ $('calBody').innerHTML=rows.length?(CV.view==='list'?calList(rows):calWbs(rows)):'<div class="empty">조건에 맞는 업무가 없습니다</div>';
 }
 function editor(t){return `<div class="ed"><label class="cbx"><input type="checkbox" data-cdone="${t.id}" ${tD(t)?'checked':''}><span></span>완료</label><label>시작 <input type="date" data-cs="${t.id}" value="${tS(t)}"></label><label>마감 <input type="date" data-ce="${t.id}" value="${tE(t)}"></label>${(CALS[t.id])?`<button data-crst="${t.id}">원래 일정</button>`:''}</div>`;}
 function calList(rows){return TOPS.filter(tp=>rows.some(r=>r.top===tp[0])).map(([k,l,cats])=>`<div class="cg"><div class="cgh"><b>${l}</b><span>${rows.filter(r=>r.top===k).length}건</span></div>${cats.filter(c=>rows.some(r=>r.cat===c)).map(c=>`<div class="cgs"><div class="cgsh">${c}</div>${rows.filter(r=>r.cat===c).sort((a,b)=>tS(a).localeCompare(tS(b))).map(t=>{const st=tStat(t);return `<div class="tk ${st} ${t.kind==='key'?'key':''}"><label class="cbx"><input type="checkbox" data-cdone="${t.id}" ${tD(t)?'checked':''} aria-label="${t.name} 완료"><span></span></label><div class="tkm"><b>${t.name}</b>${t.note?`<small>${t.note}</small>`:''}</div><div class="tkd"><input type="date" data-cs="${t.id}" value="${tS(t)}" aria-label="시작일"><i>~</i><input type="date" data-ce="${t.id}" value="${tE(t)}" aria-label="마감일"></div><span class="dd">${dday(t)}</span><em class="tag ${STL[st][1]}">${STL[st][0]}</em></div>`;}).join('')}</div>`).join('')}</div>`).join('');}
-function calGantt(rows){
- let s0=new Date(Math.min(...rows.map(t=>dt(tS(t))))),e0=new Date(Math.max(...rows.map(t=>dt(tE(t)))));
- if(CV.m!=='all'){const [y,m]=CV.m.split('-').map(Number);s0=new Date(y,m-1,1);e0=new Date(y,m,0);}
- const mon=d=>{const x=new Date(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x;};
- const W0=mon(s0),N=Math.max(1,Math.floor((mon(e0)-W0)/864e5/7)+1),wi=d=>Math.floor((mon(d)-W0)/864e5/7),seol=[dt('2027-02-06'),dt('2027-02-09')],tw=wi(TODAY);
- const wks=[...Array(N)].map((_,i)=>new Date(W0.getTime()+i*7*864e5)),hol=i=>{const a=wks[i],b=new Date(a.getTime()+6*864e5);return a<=seol[1]&&b>=seol[0];};
- let h=`<table class="gantt g2"><thead><tr><th class="lh" style="width:30px"></th><th class="lh">업무</th>${wks.map((d,i)=>`<th class="wk ${hol(i)?'hol':''} ${i===tw?'today':''}">${d.getMonth()+1}/${d.getDate()}${hol(i)?'<br><small>설</small>':i===tw?'<br><small>오늘</small>':''}</th>`).join('')}</tr></thead><tbody>`;
- TOPS.forEach(([k,l])=>{const rs=rows.filter(r=>r.top===k);if(!rs.length)return;h+=`<tr class="gtop"><td colspan="${N+2}"><button data-ctop="${k}">${l}</button><span>${rs.length}건</span></td></tr>`;
-  rs.sort((a,b)=>tS(a).localeCompare(tS(b))).forEach(t=>{const st=tStat(t);let s=wi(dt(tS(t))),e=wi(dt(tE(t)));const cs=Math.max(0,s),ce=Math.min(N-1,e);
-   h+=`<tr class="grow ${CV.open===t.id?'open':''}"><td><label class="cbx sm"><input type="checkbox" data-cdone="${t.id}" ${tD(t)?'checked':''}><span></span></label></td><th class="row"><button class="tn" data-copen="${t.id}"><b>${t.name}</b><small>${t.cat} · ${fmtMD(tS(t))}~${fmtMD(tE(t))}</small></button></th>`;
-   for(let i=0;i<N;i++){const c=`${hol(i)?'hol':''} ${i===tw?'today':''}`;if(i===cs&&ce>=cs){const sp=ce-cs+1;h+=`<td colspan="${sp}" class="gb ${c}"><button class="gbar ${st} ${t.kind==='key'?'key':''}" data-copen="${t.id}" title="${t.name} · ${STL[st][0]}">${st==='done'?'✓ 완료':st==='late'?'지연':''}</button></td>`;i+=sp-1;}else h+=`<td class="${c}"></td>`;}
-   h+='</tr>';if(CV.open===t.id)h+=`<tr class="gedit"><td></td><td colspan="${N+1}">${editor(t)}</td></tr>`;});});
- return `<div class="tbl-wrap">${h}</tbody></table></div><div class="glg">${Object.entries(STL).map(([k,[l]])=>`<span><i class="${k}"></i>${l}</span>`).join('')}<span><i class="today"></i>이번 주</span></div>`;}
+
+const CCOL=new Set();
+function calWbs(rows){
+ const DAY=864e5,add=(d,n)=>new Date(d.getTime()+n*DAY);
+ let T0=new Date(Math.min(...rows.map(t=>dt(tS(t))))),T1=new Date(Math.max(...rows.map(t=>dt(tE(t)))));
+ if(CV.m!=='all'){const [y,m]=CV.m.split('-').map(Number);T0=new Date(y,m-1,1);T1=new Date(y,m,0);}
+ else{T0=new Date(T0.getFullYear(),T0.getMonth(),1);T1=new Date(T1.getFullYear(),T1.getMonth()+1,0);}
+ const span=(T1-T0)/DAY+1,pc=d=>Math.max(0,Math.min(100,(d-T0)/DAY/span*100));
+ const bar=(s,e)=>{const a=dt(s),b=add(dt(e),1);return `left:${pc(a)}%;width:${Math.max(.6,pc(b)-pc(a))}%`;};
+ /* header: months + week ticks */
+ let mh='',wk='',grid='';for(let d=new Date(T0);d<=T1;d=new Date(d.getFullYear(),d.getMonth()+1,1)){const me=new Date(d.getFullYear(),d.getMonth()+1,1);const l=pc(d),w=pc(me>add(T1,1)?add(T1,1):me)-l;mh+=`<span style="left:${l}%;width:${w}%">${d.getFullYear()!==2027||d.getMonth()===0?d.getFullYear()+'.':''}${d.getMonth()+1}월</span>`;grid+=`<i class="mline" style="left:${l}%"></i>`;}
+ for(let d=new Date(T0);d<=T1;d=add(d,1)){if(d.getDay()===1){wk+=`<span style="left:${pc(d)}%">${d.getDate()}</span>`;grid+=`<i class="wline" style="left:${pc(d)}%"></i>`;}}
+ const ss=dt('2027-02-06'),se=dt('2027-02-09');if(se>=T0&&ss<=T1)grid+=`<i class="hband" style="${bar('2027-02-06','2027-02-09')}" title="설 연휴"></i>`;
+ const tIn=TODAY>=T0&&TODAY<=T1,tp=pc(TODAY)+(0.5/span*100);
+ const prog=a=>a.length?Math.round(a.filter(t=>tD(t)).length/a.length*100):0;
+ const sumBar=a=>{const s=a.map(tS).sort()[0],e=a.map(tE).sort().slice(-1)[0];return {s,e};};
+ let body='';
+ TOPS.forEach(([k,l,cats],ti)=>{const rt=rows.filter(r=>r.top===k);if(!rt.length)return;const sb=sumBar(rt),p=prog(rt),c0=CCOL.has(k);
+  body+=`<div class="wr l0"><div class="wl"><button class="wt-g" data-ccol="${k}">${c0?'▸':'▾'}</button><span class="wn">${ti+1}</span><b class="wtx">${l}</b><span class="wd">${fmtMD(sb.s)}~${fmtMD(sb.e)}</span><span class="wp"><i style="width:${p}%"></i><em>${p}%</em></span></div><div class="wt">${grid}<span class="sb l0b" style="${bar(sb.s,sb.e)}"><i style="width:${p}%"></i></span></div></div>`;
+  if(c0)return;let ci=0;
+  cats.forEach(cat=>{const rc=rt.filter(r=>r.cat===cat);if(!rc.length)return;ci++;const sb2=sumBar(rc),p2=prog(rc),ck=k+'|'+cat,c1=CCOL.has(ck);
+   body+=`<div class="wr l1"><div class="wl"><button class="wt-g" data-ccol="${ck}">${c1?'▸':'▾'}</button><span class="wn">${ti+1}.${ci}</span><b class="wtx">${cat}</b><span class="wd">${fmtMD(sb2.s)}~${fmtMD(sb2.e)}</span><span class="wp"><i style="width:${p2}%"></i><em>${p2}%</em></span></div><div class="wt">${grid}<span class="sb l1b" style="${bar(sb2.s,sb2.e)}"><i style="width:${p2}%"></i></span></div></div>`;
+   if(c1)return;
+   rc.sort((a,b)=>tS(a).localeCompare(tS(b))).forEach((t,i)=>{const st=tStat(t),ms=tS(t)===tE(t);
+    body+=`<div class="wr l2 ${st} ${CV.open===t.id?'open':''}"><div class="wl"><label class="cbx sm"><input type="checkbox" data-cdone="${t.id}" ${tD(t)?'checked':''} aria-label="${t.name} 완료"><span></span></label><span class="wn">${ti+1}.${ci}.${i+1}</span><button class="wtx tn2" data-copen="${t.id}">${t.name}${t.kind==='key'?'<em class="kk">핵심</em>':''}</button><span class="wd">${fmtMD(tS(t))}~${fmtMD(tE(t))}</span><em class="tag ${STL[st][1]}">${STL[st][0]}</em></div><div class="wt">${grid}${ms?`<button class="msd ${st}" style="left:${pc(dt(tS(t)))}%" data-copen="${t.id}" title="${t.name}">◆</button>`:`<button class="tb ${st} ${t.kind==='key'?'key':''}" style="${bar(tS(t),tE(t))}" data-copen="${t.id}" title="${t.name} · ${fmtMD(tS(t))}~${fmtMD(tE(t))} · ${STL[st][0]}">${st==='done'?'✓':''}</button>`}${t.note&&!ms?`<span class="tnote" style="left:calc(${pc(add(dt(tE(t)),1))}% + 6px)">${t.note}</span>`:''}</div></div>`;
+    if(CV.open===t.id)body+=`<div class="wr wedit"><div class="wl wfull">${editor(t)}</div></div>`;});});});
+ return `<div class="wbs-scroll"><div class="wbs">
+  <div class="wr wh"><div class="wl"><span class="wn">WBS</span><b class="wtx">업무</b><span class="wd">기간</span><span class="wpH">진척</span></div><div class="wt"><div class="mh">${mh}</div><div class="wk">${wk}</div></div></div>
+  ${body}
+  ${tIn?`<div class="today" style="--tp:${tp}"><span>오늘 ${TODAY.getMonth()+1}/${TODAY.getDate()}</span></div>`:''}
+ </div></div><div class="glg">${Object.entries(STL).map(([k,[l]])=>`<span><i class="${k}"></i>${l}</span>`).join('')}<span><i class="tl"></i>오늘</span><span><i class="hb"></i>설 연휴</span><span>◆ 마감·오픈</span></div>`;}
+
 function bindCal(){const sec=$('l-cal');if(sec._b)return;sec._b=1;
  sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-  if(d.cm){CV.m=CV.m===d.cm&&d.cm!=='all'?'all':d.cm;}else if(d.ctop){CV.top=CV.top===d.ctop&&d.ctop!=='all'?'all':d.ctop;CV.cat='all';}else if(d.ccat){CV.cat=d.ccat;}else if(d.cst){CV.st=CV.st===d.cst?'all':d.cst;}else if(d.cview){CV.view=d.cview;}else if(d.cclear){CV.m='all';CV.top='all';CV.cat='all';CV.st='all';}else if(d.copen){CV.open=CV.open===d.copen?null:d.copen;}else if(d.crst){delete CALS[d.crst];try{localStorage.setItem(CALKEY,JSON.stringify(CALS));}catch(x){}toast('원래 일정으로 되돌림');}else if(b.id==='calReset'){CALS={};try{localStorage.removeItem(CALKEY);}catch(x){}toast('전체 초기화');}else return;renderCal();});
+  if(d.cm){CV.m=CV.m===d.cm&&d.cm!=='all'?'all':d.cm;}else if(d.ctop){CV.top=CV.top===d.ctop&&d.ctop!=='all'?'all':d.ctop;CV.cat='all';}else if(d.ccat){CV.cat=d.ccat;}else if(d.cst){CV.st=CV.st===d.cst?'all':d.cst;}else if(d.cview){CV.view=d.cview;}else if(d.cclear){CV.m='all';CV.top='all';CV.cat='all';CV.st='all';}else if(d.ccol){CCOL.has(d.ccol)?CCOL.delete(d.ccol):CCOL.add(d.ccol);}else if(d.copen){CV.open=CV.open===d.copen?null:d.copen;}else if(d.crst){delete CALS[d.crst];try{localStorage.setItem(CALKEY,JSON.stringify(CALS));}catch(x){}toast('원래 일정으로 되돌림');}else if(b.id==='calReset'){CALS={};try{localStorage.removeItem(CALKEY);}catch(x){}toast('전체 초기화');}else return;renderCal();});
  sec.addEventListener('change',e=>{const i=e.target,d=i.dataset;if(d.cdone){saveCal(d.cdone,{d:i.checked});}else if(d.cs||d.ce){const id=d.cs||d.ce,t=TASKS.find(x=>x.id===id);let s=d.cs?i.value:tS(t),en=d.ce?i.value:tE(t);if(!s||!en)return;if(s>en){if(d.cs)en=s;else s=en;}saveCal(id,{s,e:en});}else return;renderCal();});}
 
 
