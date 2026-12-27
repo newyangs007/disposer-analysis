@@ -257,76 +257,225 @@ th.lh,td.lt{text-align:left}
 footer{padding:40px 0 60px;color:var(--ink-3);font-size:12px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
+
 /* ===== 출시 플랜 ===== */
 .grp{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;margin-right:12px}
 .grp button{border:0;background:none;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
 .grp button[aria-pressed="true"]{background:var(--accent);color:#fff}
 body.g-plan #capTabs,body.g-plan #brandChips{display:none}
 body.g-plan .hrow + .hrow{justify-content:flex-end}
+.mt{margin-top:14px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:900px){.g3{grid-template-columns:1fr}}
-.verdict{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px}
-.verdict .vk{font-family:var(--font-mono);font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:3px 8px}
-.verdict > div > b{font-size:16px;display:block;margin-bottom:6px}
-.card h3{margin-bottom:10px}.card h3 small{font-weight:500;margin-left:6px}
-.pos-st{width:100%;border-collapse:collapse}
-.pos-st th{width:84px;text-align:left;font-size:12.5px;color:var(--ink-3);font-weight:700;vertical-align:top;padding:8px 8px 8px 0}
-.pos-st td{text-align:left;font-size:14px;padding:8px 0}
-.callout.warn{border-left-color:var(--warn);background:var(--warn-bg)}
-.callout.warn > b{color:var(--ink)}
-ol.todo{margin:0;padding-left:20px;display:grid;gap:6px;font-size:13.5px}
-ol.todo small{display:block}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:1fr 46px;gap:2px 8px;align-items:center;font-size:12.5px}
-.bar span{grid-column:1/3;color:var(--ink-2)}
-.bar i{height:8px;border-radius:4px;background:var(--accent);width:var(--w);display:block}
-.bar b{text-align:right;font-family:var(--font-mono);font-size:12px;grid-row:2;grid-column:2}
-.mstone{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:0;position:relative}
-.mstone::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line)}
-.ms{position:relative;padding:22px 6px 0;font-size:12.5px;display:grid;gap:2px}
-.ms::before{content:"";position:absolute;top:3px;left:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--ink-3)}
-.ms.key::before{background:var(--accent);border-color:var(--accent)}
-.ms.done::before{background:var(--ink-3)}
-.ms .d{font-family:var(--font-mono);font-size:11px;color:var(--ink-3)}
-@media (max-width:900px){.mstone{grid-template-columns:repeat(2,1fr)}.mstone::before{display:none}}
-.ck{font-family:var(--font-mono);font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.04em;margin-bottom:8px}
-ul.facts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-ul.facts li{display:grid;gap:1px;font-size:13px;border-bottom:1px dashed var(--line);padding-bottom:8px}
-ul.facts li:last-child{border-bottom:0}
-ul.facts li span{color:var(--ink-2)}
-ul.facts li a{font-size:11.5px}
-ul.facts li.gap b{color:var(--warn)}
+.card h3{margin-bottom:10px}.card h3 small,.sub-h small{font-weight:500;margin-left:6px;color:var(--ink-3)}
+.mini-h{font-size:13px;color:var(--ink-3);margin:14px 0 8px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr);gap:16px;align-items:stretch;background:var(--ink);color:var(--surface);border-radius:14px;padding:22px}
+.hero.sub{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-left:5px solid var(--accent)}
+.hero-msg{display:flex;flex-direction:column;justify-content:center;gap:6px}
+.hero-msg small{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.06em;opacity:.7}
+.hero-msg b{font-size:22px;line-height:1.35}
+.hero.sub .hero-msg b{font-size:19px}
+.hero-msg span{font-size:13.5px;opacity:.8}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kp{background:rgba(255,255,255,.08);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.hero.sub .kp{background:var(--surface-2)}
+.kp b{font-size:22px;font-family:var(--font-mono);letter-spacing:-.02em}
+.kp span{font-size:12.5px;font-weight:700}
+.kp small{font-size:11px;opacity:.7}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+/* positioning */
+.posflow{display:grid;gap:8px}
+.pf{display:grid;grid-template-columns:72px 1fr;gap:0 10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;position:relative}
+.pf i{grid-row:1/3;font-style:normal;font-size:11.5px;font-weight:700;color:#fff;background:var(--accent);border-radius:6px;padding:4px 0;text-align:center}
+.pf b{font-size:14px}.pf small{color:var(--ink-3)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pl{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface-2)}
+.pl:hover{border-color:var(--accent)}
+.pl .pn{width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700;margin-bottom:4px}
+.pl small{color:var(--ink-3);font-size:12px}
+#posMap svg,.chart svg{width:100%;height:auto;display:block}
+.gl{stroke:var(--line);stroke-width:1}.ax{font-size:11px;fill:var(--ink-3)}.vl{font-size:11.5px;font-weight:700;fill:var(--ink)}
+/* alert */
+.alert{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;background:var(--warn-bg);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:10px;padding:12px 16px}
+.alert.ok2{background:var(--accent-soft);border-left-color:var(--accent)}
+.alert .ai{width:28px;height:28px;border-radius:50%;background:var(--warn);color:#fff;display:grid;place-items:center;font-weight:800}
+.alert.ok2 .ai{background:var(--accent)}
+.alert b{display:block;font-size:14px}.alert small{color:var(--ink-2)}
+/* road */
+.road{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative}
+.road::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line);border-radius:2px}
+.rd{position:relative;padding:24px 4px 0;display:flex;flex-direction:column;gap:2px;font-size:12px}
+.rd::before{content:"";position:absolute;top:2px;left:4px;width:14px;height:14px;border-radius:50%;background:var(--surface);border:3px solid var(--ink-3)}
+.rd.key::before{background:var(--accent);border-color:var(--accent)}.rd.done::before{background:var(--ink-3)}
+.rd span{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}.rd b{line-height:1.3}
+@media (max-width:900px){.road{grid-template-columns:repeat(3,1fr);row-gap:10px}.road::before{display:none}}
+/* checks */
+.checks{display:grid;gap:7px}
+.ck1{display:grid;grid-template-columns:18px 1fr;gap:8px;align-items:start;font-size:13px}
+.ck1 i{width:16px;height:16px;border-radius:4px;border:2px solid var(--accent);margin-top:2px}
+.ck1.warn i{border-color:var(--warn);background:var(--warn-bg)}
+.ck1 small{display:block;color:var(--ink-3);font-size:12px}
+/* funnel & budget */
+.funnel{display:grid;gap:6px;justify-items:center}
+.fn{width:var(--w);background:var(--accent);color:#fff;border-radius:8px;padding:7px 10px;display:flex;gap:8px;align-items:baseline;font-size:12.5px}
+.fn:nth-child(2){background:#2f7a80}.fn:nth-child(3),.fn:nth-child(4){background:var(--accent-soft);color:var(--ink)}
+.fn span{font-family:var(--font-mono);font-size:11px;opacity:.85}
+.stack{display:flex;gap:2px;height:16px;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.stack i{background:var(--accent)}
+.lg{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;font-size:12.5px;padding:2px 0}
+.lg i{width:12px;height:12px;border-radius:3px;background:var(--accent)}.lg b{font-family:var(--font-mono)}
+/* 3C */
+.c3col{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.c3c{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;align-content:start}
+.c3h{font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.c3h span{width:26px;height:26px;border-radius:7px;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-family:var(--font-mono)}
+.st{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px}
+.st b{grid-row:1/3;font-family:var(--font-mono);font-size:20px;color:var(--accent);min-width:92px;letter-spacing:-.02em}
+.st span{font-size:13px}.st a{font-size:11px;color:var(--ink-3)}
+.st.gap b{color:var(--warn)}
+@media (max-width:900px){.c3col{grid-template-columns:1fr}}
 .swot{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.swc{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);border-top:3px solid var(--k)}
+.swc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--surface);border-top:4px solid var(--k)}
 .swc.s{--k:var(--accent)}.swc.w{--k:var(--ink-3)}.swc.o{--k:var(--ok)}.swc.t{--k:var(--bad)}
-.swh{font-weight:700;margin-bottom:6px}
+.swh{font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.swh span{width:26px;height:26px;border-radius:50%;background:var(--k);color:#fff;display:grid;place-items:center;font-family:var(--font-mono)}
 .tows{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .tows > div{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
 .tows .tg{grid-row:1/3;font-family:var(--font-mono);font-weight:700;font-size:12px;background:var(--ink);color:var(--surface);border-radius:6px;padding:4px 7px}
+.tows small{color:var(--ink-3)}
 @media (max-width:700px){.swot,.tows{grid-template-columns:1fr}}
-.p4 td,.dig td,.inf td{font-size:13.5px;vertical-align:top}
-table.gantt{border-collapse:collapse;width:100%;min-width:1100px;font-size:12.5px}
-table.gantt th,table.gantt td{padding:6px 4px;border-bottom:1px solid var(--line)}
-table.gantt th.wk{font-family:var(--font-mono);font-size:10.5px;font-weight:600;min-width:42px}
+/* 4P */
+.p4grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.p4c{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.p4l{position:absolute;right:10px;top:-6px;font-size:64px;font-weight:900;color:var(--accent);opacity:.1}
+.p4t{font-family:var(--font-mono);font-size:12px;color:var(--accent);font-weight:700}
+.p4b{font-size:19px;font-weight:800}
+.p4c small{color:var(--ink-3);font-size:11.5px;margin-top:auto}
+@media (max-width:900px){.p4grid{grid-template-columns:1fr 1fr}}
+/* bars */
+.hbr{display:grid;grid-template-columns:96px 1fr 36px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
+.hbr i{height:12px;background:var(--surface-2);border-radius:6px;overflow:hidden;display:block}
+.hbr em{display:block;height:100%;background:var(--accent);border-radius:6px}
+.hbr b{font-family:var(--font-mono);text-align:right}
+.chart{position:relative}
+/* subsidy */
+.spr{margin-bottom:12px}
+.sph{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.sph span{color:var(--ink-3);font-size:12px}
+.spb{display:flex;gap:2px;height:30px;border-radius:8px;overflow:hidden}
+.spb i{font-style:normal;font-size:12px;font-weight:700;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.spb .pay,.splg .pay{background:var(--ink);color:var(--surface)}
+.spb .sub,.splg .sub{background:var(--accent-soft);color:var(--ink)}
+.splg{display:flex;gap:14px;font-size:12px;color:var(--ink-3)}.splg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-2px}
+.flow6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.f6{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:3px}
+.f6:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800;z-index:1}
+.f6 span{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--font-mono);font-size:12px;font-weight:700}
+.f6 b{font-size:14px}.f6 small{color:var(--ink-2);font-size:12px}.f6 em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-top:auto}
+@media (max-width:900px){.flow6{grid-template-columns:1fr 1fr}.f6::after{display:none}}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.act{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ah{display:flex;justify-content:space-between;align-items:center}.ah b{font-size:14px}
+.own{font-size:11px;font-weight:700;background:var(--surface-2);border-radius:999px;padding:2px 8px}
+.act p{margin:0;font-size:13px;color:var(--ink-2)}.act em{font-style:normal;font-size:11.5px;font-family:var(--font-mono);color:var(--accent)}
+@media (max-width:900px){.acts{grid-template-columns:1fr}}
+/* LG */
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.opt.optbest{border:2px solid var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.06)}
+.oh{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.oh .ok{width:32px;height:32px;border-radius:8px;background:var(--ink);color:var(--surface);display:grid;place-items:center;font-weight:800;font-family:var(--font-mono)}
+.opt.optbest .oh .ok{background:var(--accent)}
+.oh b{display:block;font-size:15px}.oh small{color:var(--ink-3)}
+.osc{display:grid;gap:5px}
+.osc > div{display:grid;grid-template-columns:1fr auto;font-size:12.5px;align-items:center}
+.osc i{display:inline-flex;gap:3px}.osc em{width:10px;height:10px;border-radius:50%;background:var(--line)}.osc em.on{background:var(--accent)}
+.ouse{font-weight:700;font-size:13px;background:var(--surface-2);border-radius:8px;padding:6px 10px}
+@media (max-width:900px){.opts{grid-template-columns:1fr}}
+.osrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.osi{border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;background:var(--surface)}
+.osi.key{background:var(--accent);color:#fff;border-color:var(--accent)}
+.osi.stretch{border-style:dashed}
+.osi span{font-family:var(--font-mono);font-size:11px;opacity:.75}.osi small{font-size:12px}
+.osi em{font-style:normal;font-size:10.5px;color:var(--warn);font-weight:700}
+/* tags */
+.tag{font-style:normal;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.tag.ok{background:var(--accent-soft);color:var(--accent)}.tag.warn{background:var(--warn-bg);color:var(--warn)}.tag.na{background:var(--surface-2);color:var(--ink-3)}
+/* gantt */
+table.gantt{border-collapse:collapse;width:100%;min-width:1240px;font-size:12px}
+table.gantt th,table.gantt td{padding:5px 3px;border-bottom:1px solid var(--line)}
+table.gantt th.wk{font-family:var(--font-mono);font-size:10px;font-weight:600;min-width:38px}
 table.gantt .hol{background:repeating-linear-gradient(45deg,var(--surface-2),var(--surface-2) 4px,transparent 4px,transparent 8px)}
-table.gantt th.row{font-size:12.5px}
-table.gantt .gn{display:block;font-weight:500;color:var(--accent)}
-td.gb{padding:6px 2px!important}
-.g{display:block;height:16px;border-radius:4px;background:var(--accent);opacity:.55;font-size:10.5px;color:#fff;line-height:16px;text-align:center;font-weight:700}
-.g.key{opacity:1}
-.g.done{background:var(--ink-3);opacity:1;width:24px;margin:0 auto}
+table.gantt th.row{font-size:12px;min-width:150px}
+table.gantt .gn{display:block;font-weight:500;color:var(--accent);font-size:11px}
+td.gb{padding:5px 2px!important}
+.g{display:block;height:16px;border-radius:4px;background:var(--accent);opacity:.5;font-size:10.5px;color:#fff;line-height:16px;text-align:center;font-weight:700}
+.g.key{opacity:1}.g.done{background:var(--ink-3);opacity:1;width:24px;margin:0 auto}
 .g.gm{background:none;color:var(--ink);opacity:1;white-space:nowrap;text-align:left}
-.kw{display:grid;gap:8px}
-.kwr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+/* digital */
+.dfunnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.dst{background:var(--surface);border:1px solid var(--line);padding:14px 22px 14px 18px;display:flex;flex-direction:column;gap:8px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%,14px 50%);margin-left:-6px}
+.dst:first-child{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,0 100%);margin-left:0;border-radius:12px 0 0 12px}
+.dst:nth-child(3){background:var(--accent-soft)}
+.dh{display:flex;align-items:center;gap:8px}.dh span{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700}
+.dh b{font-size:15px}.dh em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--ink-3);margin-left:auto}
+.dg{font-weight:700;font-size:13.5px}
+.dch{display:flex;flex-wrap:wrap;gap:4px}.dch i{font-style:normal;font-size:11.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
+.dk,.da{font-size:12.5px}.dk small,.da small{display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-3)}
+@media (max-width:900px){.dfunnel{grid-template-columns:1fr 1fr}.dst{clip-path:none!important;margin:0;border-radius:10px}}
+.roles3{display:grid;gap:8px}.r3{border-left:3px solid var(--accent);padding-left:10px}.r3 b{display:block;font-size:13.5px}.r3 small{color:var(--ink-2);font-size:12px}
+.kw{display:grid;gap:8px}.kwr{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .kwc{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--surface-2)}
-tr.tot td{background:var(--surface-2)}
-.season{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}
+/* influencer */
+.pyr2{display:grid;gap:5px;justify-items:center;align-content:center}
+.tp{width:var(--w);background:var(--accent);color:#fff;border-radius:8px;padding:6px 10px;text-align:center;font-size:12.5px}
+.tp:nth-child(2){background:#2f7a80}.tp:nth-child(3),.tp:nth-child(4){background:var(--accent-soft);color:var(--ink)}
+.tp small{margin-left:6px}
+.icards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.ic.more{background:var(--surface-2)}
+.ich{display:flex;justify-content:space-between;align-items:center}.ich a,.ich b{font-weight:800;font-size:15px}
+.icf{font-size:12px;color:var(--ink-3)}
+.icz b{font-family:var(--font-mono);font-size:20px;color:var(--accent)}.icz small{margin-left:6px;color:var(--ink-3);font-size:11px}
+.icr{font-size:12.5px}.icr small{display:inline-block;width:32px;color:var(--ink-3);font-size:11px}
+.icc{margin-top:auto;font-size:12px;font-weight:700;border-top:1px dashed var(--line);padding-top:6px}
+@media (max-width:900px){.icards{grid-template-columns:1fr 1fr}}
+.costs{display:grid;gap:6px}
+.cr{display:grid;grid-template-columns:90px 44px 1fr auto;gap:8px;align-items:center;font-size:12.5px;border-bottom:1px dashed var(--line);padding-bottom:6px}
+.cr small{color:var(--ink-3)}.cr em{font-style:normal;font-weight:700;text-align:right}
+.cr.tot{background:var(--surface-2);border-radius:8px;padding:8px;border:0}
+/* CRM */
+.season{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface)}
 .season .sm{display:grid;grid-template-columns:repeat(10,1fr);font-family:var(--font-mono);font-size:11px;color:var(--ink-3);border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
 .season .sr{position:relative;height:24px}
-.season .st{position:absolute;top:3px;height:18px;border-radius:4px;background:var(--accent-soft);color:var(--ink);font-size:11.5px;font-weight:700;padding:0 6px;line-height:18px;white-space:nowrap;overflow:hidden;border-left:3px solid var(--accent)}
-.season .st.key{background:var(--accent);color:#fff}
-#posMap svg{width:100%;height:auto;display:block}
-#posMap .pt{cursor:default}
+.st2{position:absolute;top:3px;height:18px;border-radius:4px;background:var(--accent-soft);font-size:11.5px;font-weight:700;padding:0 6px;line-height:18px;white-space:nowrap;overflow:hidden;border-left:3px solid var(--accent)}
+.st2.key{background:var(--accent);color:#fff}
+.evcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.evq{display:flex;flex-direction:column;gap:8px}
+.evh{font-family:var(--font-mono);font-weight:800;font-size:13px;background:var(--ink);color:var(--surface);border-radius:8px;padding:6px 10px}
+.evc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:12.5px}
+.evc > div{display:flex;justify-content:space-between;gap:6px;align-items:baseline}.evc b{font-size:13.5px}
+.evc em{font-style:normal;font-family:var(--font-mono);font-size:11px;color:var(--accent);white-space:nowrap}
+.evc small{color:var(--ink-3);font-size:11.5px}
+@media (max-width:900px){.evcards{grid-template-columns:1fr 1fr}}
+.rv3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rvc{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.rvc .rk{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--font-mono)}
+.rvc b{font-size:15px}.rvc small{color:var(--ink-2)}.rvc .tag{align-self:flex-start;margin-top:4px}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scenes > div{background:var(--surface-2);border-radius:10px;padding:12px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:2px}
+.scenes b{font-family:var(--font-mono);color:var(--accent)}.scenes small{font-weight:500;color:var(--ink-3)}
+.journey{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px;position:relative;padding-top:4px}
+.js{display:flex;flex-direction:column;gap:4px;font-size:12px;position:relative}
+.jt{font-family:var(--font-mono);font-size:11px;color:var(--ink-3);min-height:28px}
+.jd{height:6px;border-radius:3px;background:var(--accent)}.jd.ad{background:var(--warn)}.jd.law{background:var(--ink-3)}
+.js b{font-size:12.5px;line-height:1.35}.js small{color:var(--ink-3)}.js .tag{align-self:flex-start}
+@media (max-width:900px){.journey{grid-template-columns:repeat(3,1fr)}}
+.legal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lgc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.lic{font-size:20px}.lgc b{display:block;font-size:13.5px}.lgc small{display:block;color:var(--ink-2);font-size:12px}.lgc a{font-size:11px;color:var(--ink-3)}
+@media (max-width:900px){.legal{grid-template-columns:1fr 1fr}.rv3,.scenes{grid-template-columns:1fr}}
+.ctag{display:inline-block;font-size:11px;font-weight:700;color:var(--ink-3);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
 </style>
 </head>
 <body>
@@ -350,230 +499,167 @@ tr.tot td{background:var(--surface-2)}
 <main class="wrap">
 <!-- ===================== 출시 플랜 ===================== -->
 <section id="l-sum">
-  <div class="sec-head"><span class="ix">P0 · 결론</span><h2>출시 전략 한 장 요약</h2>
-    <p class="fine">자사 제품: 디자인 프리미엄 · 분쇄건조 성능(자사 주장) · 판매가 499,000원 · 3월 말 출시</p></div>
-
-  <div class="verdict">
-    <div class="vk">결론</div>
-    <div>
-      <b>“주방에 꺼내 두고 싶은 디자인, 숫자로 증명한 분쇄건조 성능” · 499,000원 한 가격</b>
-      <ul class="dots">
-        <li>위치: 3L 주류(미닉스·쿠쿠·쿠첸·바이툴즈)보다 <b id="pPrem3"></b> 비싸고, 코웨이 3L보다 <b id="pDisc3"></b> 낮은 가격</li>
-        <li>이 가격 차이는 <b>디자인 체험(360° 뷰)</b>과 <b>공인 비교시험</b>으로 설명</li>
-        <li>사전판매(3월 2~3주차) 전 끝낼 것: ① 성능 실증 ② PDP·광고 소재 ③ 인플루언서 시딩</li>
-      </ul>
-    </div>
+  <div class="sec-head"><span class="ix">P0 · 결론</span><h2>출시 전략 한 장 요약</h2></div>
+  <div class="hero">
+    <div class="hero-msg"><small>결론</small><b>“보여주는 디자인, 증명하는 성능”</b><span>499,000원 · 사전판매(예약) 3월 2~3주 · 출고 4월 1주 · LG전자 베스트샵 전시</span></div>
+    <div class="kpis" id="heroKpi"></div>
   </div>
 
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card">
-      <h3>브랜드 포지셔닝</h3>
-      <table class="pos-st">
-        <tr><th>누구에게</th><td>주방을 인테리어의 일부로 보는 <b>신혼·첫 독립·이사 가구</b> (2030~40)</td></tr>
-        <tr><th>무엇으로</th><td>분쇄건조형 음식물처리기</td></tr>
-        <tr><th>약속</th><td>꺼내 둬도 예쁜 디자인 + 가장 잘 말리고 가는 성능</td></tr>
-        <tr><th>경쟁 대비</th><td>미닉스·쿠쿠보다 <b>디자인·실측 성능</b> / 코웨이보다 <b>합리적 가격</b></td></tr>
-        <tr><th>믿을 이유</th><td>360° 디자인 뷰 · 표준 음식물 기준 공인 비교시험 · 연간 유지비 공개</td></tr>
-        <tr><th>한 줄</th><td><b>“보여주는 디자인, 증명하는 성능”</b></td></tr>
-      </table>
-    </div>
+  <div class="grid g2 mt">
     <div class="card">
       <h3>포지셔닝 맵 <small>가격 × 디자인 소구</small></h3>
       <div class="chart" id="posMap"><div class="tip"></div></div>
-      <p class="foot">가로: 다나와 현재 최저가(2026-11-20) · 세로: 상세페이지 디자인 소구 강도(0~3, 본 리포트 USP 판독) · ◎ 자사는 목표 위치</p>
+      <p class="foot">가로: 다나와 현재 최저가(2026-11-20) · 세로: 상세페이지 디자인 소구(0~3, 본 리포트 판독) · ◎ 자사 목표</p>
+    </div>
+    <div class="card">
+      <h3>브랜드 포지셔닝</h3>
+      <div class="posflow">
+        <div class="pf"><i>누구</i><b>신혼·첫 독립·이사 가구</b><small>주방을 인테리어로 보는 2030~40</small></div>
+        <div class="pf"><i>약속</i><b>꺼내 둬도 예쁜 디자인 + 분쇄건조 성능</b><small>분쇄건조형 음식물처리기</small></div>
+        <div class="pf"><i>경쟁 대비</i><b>미닉스·쿠쿠보다 디자인·실측 성능</b><small>코웨이보다 합리적 가격</small></div>
+      </div>
+      <h4 class="mini-h">믿을 이유 3가지 = 마케팅 3축</h4>
+      <div class="pillars">
+        <a class="pl" href="#l-dig" data-sec="l-dig"><span class="pn">1</span><b>디자인 증명</b><small>360° 뷰 · 설치 사진</small></a>
+        <a class="pl" href="#l-4p" data-sec="l-4p"><span class="pn">2</span><b>성능 실증</b><small>표준 음식물 공인 비교시험</small></a>
+        <a class="pl" href="#l-sub" data-sec="l-sub"><span class="pn">3</span><b>실구매가 ↓</b><small>보조금 대동여지도</small></a>
+      </div>
     </div>
   </div>
 
-  <div class="callout warn" style="margin-top:12px">
-    <b>‘현존 최고 분쇄건조 성능’은 공인 비교시험 결과가 나오기 전엔 광고에 쓰지 않습니다.</b>
-    <span>‘최고·1위’ 같은 배타적 표현은 표시광고법 제5조에 따라 광고주가 객관적 근거로 실증해야 합니다.</span>
-    <span>한국소비자원 시험(2025.1)에서 9개 업체 중 8곳이 수분 많은 음식 기준으로 감량률을 표시해 개선 권고를 받았습니다 → <b>표준 음식물 기준 · 경쟁 4~5종 동시 시험</b>이 차별점이 됩니다.</span>
-  </div>
+  <div class="alert mt"><span class="ai">!</span><div><b>‘현존 최고 분쇄건조 성능’ = 공인 비교시험 결과 전 광고 금지</b><small>‘최고·1위’는 광고주가 객관적 근거로 실증해야 함(표시광고법 제5조) · 소비자원 시험(2025.1)에서 9개 중 8개 업체가 수분 많은 음식 기준 감량률 표시로 개선 권고</small></div></div>
 
-  <div class="grid g3" style="margin-top:12px">
-    <div class="card">
-      <h3>1월 9일까지 정할 5가지</h3>
-      <ol class="todo">
-        <li>용량·필터 주기·필터 가격 <small>구매 고려 1순위 = 유지비</small></li>
-        <li>공인 비교시험 의뢰 <small>2월 결과 → PDP 반영</small></li>
-        <li>보조금 대상 인증 여부 <small>지자체 공고 1분기 집중</small></li>
-        <li>매드업 브리프·픽셀 일정</li>
-        <li>인플루언서 견적·샘플 수량</li>
-      </ol>
-    </div>
-    <div class="card">
-      <h3>단계별 KPI</h3>
-      <ol class="todo">
-        <li>2월 티징: 사전알림 신청 수 · 신청당 비용</li>
-        <li>3월 사전판매: 신청자 구매 전환율</li>
-        <li>출시 4주: 리뷰 수 · 평점</li>
-        <li>4월~: ROAS · 필터 재구매율</li>
-      </ol>
-      <p class="foot">목표 수치는 티징 2주 데이터로 확정(근거 없는 벤치마크 미사용)</p>
-    </div>
-    <div class="card">
-      <h3>예산 배분 <small>가정</small></h3>
-      <div class="bars" id="budgetBars"></div>
-      <p class="foot">총액 미정 · 비율은 계획용 가정값</p>
-    </div>
-  </div>
+  <h3 class="sub-h">로드맵</h3>
+  <div class="road" id="road"></div>
 
-  <h3 class="sub-h">핵심 일정</h3>
-  <div class="mstone" id="mstone"></div>
+  <div class="grid g3 mt">
+    <div class="card"><h3>1월 9일까지 정할 것</h3><div class="checks" id="todoNow"></div></div>
+    <div class="card"><h3>단계별 KPI</h3><div class="funnel" id="kpiFunnel"></div><p class="foot">목표 수치는 티징 2주 데이터로 확정</p></div>
+    <div class="card"><h3>예산 배분 <small>가정</small></h3><div class="donut-wrap" id="budget"></div></div>
+  </div>
 </section>
 
 <section id="l-3c">
   <div class="sec-head"><span class="ix">P1 · 3C·SWOT</span><h2>시장·경쟁·자사 진단</h2></div>
   <div class="subtabs" role="tablist"><button data-pane="p-3c" aria-selected="true">3C</button><button data-pane="p-swot" aria-selected="false">SWOT · 전략</button></div>
   <div class="pane on" id="p-3c">
-    <div class="grid g3 c3">
-      <div class="card">
-        <div class="ck">Customer · 시장·고객</div>
-        <ul class="facts">
-          <li><b>시장 1조 원 전망</b><span>2023 2,000억 → 2024 3,300억 → 2025 6,000억 → 2026 1조(전망)</span><a href="https://biz.newdaily.co.kr/site/data/html/2026/03/19/2026031900133.html">뉴데일리 2026.3.19</a></li>
-          <li><b>관심 유지</b><span>가전 19개 중 2년간 검색 증가 2곳: 냉풍기 +6.5%, 음식물처리기 +3.7%</span><a href="https://eopla.net/magazines/46931">리스닝마인드 2026</a></li>
-          <li><b>구매 후 관리 관심↑</b><span>구매·관리 검색 35.3만 → 43.0만, 가격·구매처 탐색 37.9%</span><a href="https://www.hankyung.com/article/202604202025g">한국경제 2026.4.20</a></li>
-          <li><b>이사</b><span>2026년 1~3월 월 이동자 56.8만~61.5만 vs 5~9월 44.4만~48.1만</span><a href="https://inside.ampm.co.kr/insight/61967">국가데이터처 통계 인용</a></li>
-          <li><b>결혼</b><span>2025년 혼인 약 24만 건(+8.1%) · 예식 5월 12.2%, 6월 11.3%, 4월 10.3%</span><a href="https://www.newsis.com/view/NISX20260804_0003736206">한국소비자원 2026.8</a></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ck">Competitor · 경쟁</div>
-        <ul class="facts">
-          <li><b>양강 68%</b><span>다나와 판매량 2026.4: 미닉스 38%, 쿠쿠 30%</span><a href="https://plan.danawa.com/mobile/info/index.php?nPlanSeq=12548">다나와</a></li>
-          <li><b>실판매가 밴드</b><span id="cBand"></span><a href="#price" data-sec="price">본 리포트 가격</a></li>
-          <li><b>정가 부풀림</b><span id="cDisc"></span><a href="#price" data-sec="price">본 리포트 가격</a></li>
-          <li><b>모델 마케팅</b><span>미닉스 첫 모델 윤경호(2026.7) · 쿠첸 제로빈 김연아</span><a href="https://www.newsis.com/view/NISX20260724_0003721905">뉴시스</a></li>
-          <li><b>대기업 디자인 경쟁</b><span>코웨이 제로 미생물형 2026 레드닷·iF 본상</span><a href="https://www.hankyung.com/article/202610017494P">한국경제 2026.10</a></li>
-          <li><b>디자인 분쟁</b><span>쿠쿠 vs 미닉스 디자인 표절 법적 공방 → 출시 전 IP 점검</span><a href="https://biz.newdaily.co.kr/site/data/html/2026/03/19/2026031900133.html">뉴데일리 2026.3</a></li>
-        </ul>
-      </div>
-      <div class="card">
-        <div class="ck">Company · 자사</div>
-        <ul class="facts">
-          <li><b>확정</b><span>디자인 프리미엄 · 판매가 499,000원 · 3월 말 출시</span></li>
-          <li><b>자사 주장 (실증 필요)</b><span>현존 분쇄건조 성능 최상 → 공인 비교시험 전까지 광고 표현 보류</span></li>
-          <li><b>준비 현황</b><span>세일즈킷 1·2차 완료(12월 중순) · 촬영 1월 중순 · 사전판매 3월 2~3주차</span></li>
-          <li class="gap"><b>미확정</b><span>용량 · 필터 주기·가격 · 보조금 인증 · A/S망 · 판매 채널 · 샘플 수량</span></li>
-        </ul>
-      </div>
-    </div>
+    <div class="c3col" id="c3"></div>
   </div>
   <div class="pane" id="p-swot">
     <div class="swot">
-      <div class="swc s"><div class="swh">S 강점</div><ul class="dots"><li>디자인 프리미엄 (자사 핵심)</li><li>분쇄건조 성능 최상 — 실증되면 유일한 ‘숫자’ 무기</li><li>499,000원: 코웨이 3L보다 <span class="pDisc3"></span> 낮음</li></ul></div>
-      <div class="swc w"><div class="swh">W 약점</div><ul class="dots"><li>신제품: 리뷰·판매 실적 0에서 시작</li><li>3L 주류 실판매보다 <span class="pPrem3"></span> 비쌈</li><li>용량·필터·인증 미확정</li></ul></div>
-      <div class="swc o"><div class="swh">O 기회</div><ul class="dots"><li>시장 1조 원 전망, 검색 관심 유지</li><li>디자인을 ‘체험’으로 보여주는 경쟁 PDP 없음</li><li>성능 표기 불신(소비자원 개선 권고) → 실측 공개 공백</li><li>혼인 증가 · 봄 이사 · 보조금(구매비 30~70%)</li></ul></div>
-      <div class="swc t"><div class="swh">T 위협</div><ul class="dots"><li>미닉스·쿠쿠 양강 68%</li><li>코웨이 디자인 수상·서비스망</li><li>정가 대비 40%대 할인 경쟁</li><li>유명인 추천 피로 (다나와 ‘연예인·유튜버 추천 제품 직접 비교’ 2026.4)</li></ul></div>
+      <div class="swc s"><div class="swh"><span>S</span>강점</div><ul class="dots"><li>디자인 프리미엄</li><li>분쇄건조 성능 최상 (실증 시 유일한 ‘숫자’)</li><li>코웨이 3L보다 <b class="pDisc3"></b> 낮은 가격</li></ul></div>
+      <div class="swc w"><div class="swh"><span>W</span>약점</div><ul class="dots"><li>리뷰·판매 실적 0에서 시작</li><li>3L 주류보다 <b class="pPrem3"></b> 비쌈</li><li>용량·필터·인증 미확정</li></ul></div>
+      <div class="swc o"><div class="swh"><span>O</span>기회</div><ul class="dots"><li>시장 1조 원 전망</li><li>2026 보조금 공고 <b>77개 지자체</b>, 1~3월 시작 58%</li><li>디자인 ‘체험’ PDP·성능 실측 공개 공백</li><li>혼인 증가 · 봄 이사</li></ul></div>
+      <div class="swc t"><div class="swh"><span>T</span>위협</div><ul class="dots"><li>미닉스·쿠쿠 양강 68%</li><li>경쟁사 모델 다수 보조금 인증 목록 등재</li><li>정가 대비 40%대 할인 경쟁</li><li>유명인 추천 피로</li></ul></div>
     </div>
-    <h3 class="sub-h">그래서 할 일 (TOWS)</h3>
-    <div class="tows">
-      <div><span class="tg">SO</span><b>디자인 × 성능을 동시에 증명</b><small>360° 뷰 + 공인 비교시험을 PDP 첫 두 블록에</small></div>
-      <div><span class="tg">WO</span><b>리뷰 0 해소</b><small>임직원 구매 · 체험단 · 사전구매 리뷰로 출시 4주 안에 리뷰 확보</small></div>
-      <div><span class="tg">ST</span><b>가격은 지키고 혜택으로 경쟁</b><small>499,000원 유지, 필터·보증으로 프로모션</small></div>
-      <div><span class="tg">WT</span><b>검증형 크리에이터 중심</b><small>유명인 1명보다 생활·검증 크리에이터, 경쟁사 협업 이력자는 제외</small></div>
+    <div class="tows mt">
+      <div><span class="tg">SO</span><b>디자인 × 성능 동시 증명</b><small>360° 뷰 + 공인 비교시험을 PDP 첫 두 블록에</small></div>
+      <div><span class="tg">WO</span><b>리뷰 0 해소</b><small>임직원 · 체험단 · 사전구매 리뷰로 출시 4주 안 확보</small></div>
+      <div><span class="tg">ST</span><b>가격 대신 보조금·혜택</b><small>499,000원 유지, 보조금 실구매가 · 필터 혜택으로 경쟁</small></div>
+      <div><span class="tg">WT</span><b>인증 선확보 · 검증형 크리에이터</b><small>보조금 목록 미등재 위험 제거, 경쟁 협업 이력자 제외</small></div>
     </div>
   </div>
 </section>
 
 <section id="l-4p">
   <div class="sec-head"><span class="ix">P2 · 4P</span><h2>마케팅 믹스</h2></div>
-  <div class="tbl-wrap"><table class="p4">
-    <thead><tr><th style="width:110px">4P</th><th class="lh">전략</th><th class="lh">실행</th><th class="lh" style="width:26%">근거</th></tr></thead>
-    <tbody>
-      <tr><th class="row">Product</th><td class="lt"><b>USP 순서</b><br>① 디자인 ② 분쇄건조 실측 ③ 유지비 공개</td><td class="lt">PDP = <a href="#proposal" data-sec="proposal">2안 디자인 프리미엄형</a> 7블록<br>360° 뷰 1개 · 표준 음식물 비교시험 · 필터 연간 비용</td><td class="lt"><small>구매 고려 1순위 유지비(본 리포트 근거 탭) · 디자인 체험 PDP 공백(PDP 분석)</small></td></tr>
-      <tr><th class="row">Price</th><td class="lt"><b>499,000원 한 가격</b><br>정가를 부풀린 할인가 대신 실제 판매가</td><td class="lt">사전판매·출시: 가격 인하 대신 필터 추가·연장 보증<br>기간 한정 쿠폰은 기간·수량 명시</td><td class="lt"><small id="pxNote"></small></td></tr>
-      <tr><th class="row">Place</th><td class="lt"><b>1차</b> 자사몰 · 네이버 브랜드스토어 · 쿠팡<br><b>2차</b> 오늘의집 · 29CM (봄 혼수)<br><b>3차</b> 컬리 · 무신사</td><td class="lt">자사몰 = CRM 데이터 확보<br>네이버 = 검색·쇼핑라이브<br>디자인 플랫폼 = 혼수·이사 기획전</td><td class="lt"><small>29CM 결혼·이사 시즌 기획전 운영(2025.9) · 미닉스 컬리, 바이툴즈 무신사 공식 판매 · 렌탈은 지자체 보조금 대상에서 대부분 제외</small></td></tr>
-      <tr><th class="row">Promotion</th><td class="lt" colspan="3">세부는 각 탭에: <a href="#l-cal" data-sec="l-cal">일정</a> · <a href="#l-dig" data-sec="l-dig">디지털·매드업</a> · <a href="#l-inf" data-sec="l-inf">인플루언서</a> · <a href="#l-crm" data-sec="l-crm">이벤트·CRM</a></td></tr>
-    </tbody></table></div>
+  <div class="p4grid" id="p4"></div>
+</section>
+
+<section id="l-sub">
+  <div class="sec-head"><span class="ix">P3 · 보조금</span><h2>보조금 대동여지도 활용 마케팅</h2>
+    <p class="fine"><a href="https://newyangs007.github.io/food-subsidy/" target="_blank" rel="noopener">전국 음식물처리기 보조금 대동여지도 ↗</a> · 2026년 공고 데이터(2026-11-18 검증) · 230개 기초지자체 2시간마다 자동 점검</p></div>
+  <div class="hero sub">
+    <div class="hero-msg"><small>결론</small><b>보조금의 입장권은 ‘인증’, 승부처는 ‘1~3월’</b><span>품질인증 + KC를 사전판매 전 확보 → 지도에 등록 → 공고가 열리는 지역부터 실구매가로 공략</span></div>
+    <div class="kpis" id="subKpi"></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>접수 시작 월 <small>2026년 공고 83건</small></h3><div class="chart" id="subMonth"><div class="tip"></div></div><p class="foot">3월 시작이 가장 많음 → 사전판매(3월 2~3주차)와 겹침</p></div>
+    <div class="card"><h3>499,000원 실구매가 <small>대표 지원 조건 3가지</small></h3><div id="subPrice"></div><p class="foot">보조금 = 구매 인정금액 × 지원율(상한 적용) · 지역마다 인정금액·선정 절차 다름</p></div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>시·도별 공고 지자체 수</h3><div class="chart" id="subSido"><div class="tip"></div></div></div>
+    <div class="card"><h3>인증 목록 등재 모델 수 <small>지도 수집 56개 모델</small></h3><div class="chart" id="subBrand"><div class="tip"></div></div><p class="foot">서울 금천구·성동구 공고 첨부 목록 등 기준 · 경쟁사는 이미 등재</p></div>
+  </div>
+  <h3 class="sub-h">지도 활용 흐름</h3>
+  <div class="flow6" id="subFlow"></div>
+  <h3 class="sub-h">마케팅 활동</h3>
+  <div class="acts" id="subActs"></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>2027 인증 체크리스트 <small>지도 안내 기준</small></h3><div class="checks" id="subCert"></div></div>
+    <div class="card"><h3>주의</h3><ul class="dots">
+      <li><b>인증 전</b>에는 ‘보조금 대상’ 표현 금지</li>
+      <li>2027년 공고는 <b>아직 0건</b>(12/27) → 1~3월 공고 확인 후 지역 확정</li>
+      <li>2026년 83건 중 42건은 2차 출처 → 지역 광고 전 공고문 재확인</li>
+      <li>지도가 자사 운영이면 <b>운영 주체를 명시</b> → 정보 사이트 신뢰 · 표시광고법 리스크 관리</li>
+      <li>‘구매 예정자 선정 후 구매’ 지역은 선정 결과 전 판매 독려 금지</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="l-lg">
+  <div class="sec-head"><span class="ix">P4 · 베스트샵</span><h2>LG전자 베스트샵 출시·전시 · OS 카탈로그</h2><p class="fine">OS 카탈로그 = 베스트샵 소형가전 카탈로그(격월 발행) · 매장 수: 베스트샵 매장찾기(2026-12-27 수집)</p></div>
+  <div class="hero sub">
+    <div class="hero-msg"><small>제안</small><b>기본은 ‘주방 연관 진열’, 출시 4~6주는 거점 ‘체험존’, 밥솥 옆은 POP만</b><span>혼수·이사 패키지 상담 동선에 올리고, 쿠쿠·쿠첸 밥솥 옆 직접 비교는 피함</span></div>
+    <div class="kpis" id="lgKpi"></div>
+  </div>
+  <h3 class="sub-h">전시 위치 3안 비교 <small>점수는 본 리포트 판단(●●● 유리)</small></h3>
+  <div class="opts" id="lgOpt"></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>OS 카탈로그 게재 일정 <small>2026년 발행 주기 기준</small></h3><div class="osrow" id="osCat"></div><p class="foot">2026년 1·2월호(1/2), 3·4월호(3/4), 5·6월호(5/6), 7·8월호(7/8) 발행 · 원고 마감은 하이프라자 확인 필요 · 제품 준비가 3월 말이라 5·6월호가 첫 정식 게재</p></div>
+    <div class="card"><h3>매장 키트</h3><div class="checks" id="lgKit"></div></div>
+  </div>
+  <div class="alert mt ok2"><span class="ai">↔</span><div><b>보조금 지도 × 베스트샵: 공고가 열린 지역 매장부터</b><small>2026년 공고 지역 67곳 안에 매장 152곳 · 지도는 접수 중 시·군·구 매장의 상담예약 링크를 보여 줌 → 해당 매장 우선 진열·보조금 POP·지역 광고 반경</small></div></div>
 </section>
 
 <section id="l-cal">
-  <div class="sec-head"><span class="ix">P3 · 일정</span><h2>출시까지 주간 일정 (12월 4주 ~ 4월)</h2>
-    <p class="fine">2027년 3월 1일 = 월요일 기준 주차 · 회색 열 = 설 연휴(2/6~2/9)</p></div>
-  <div class="callout warn" style="margin-bottom:12px">
-    <b>병목: 촬영(1월 중순) → PDP 완성까지 설 연휴 포함 약 6주</b>
-    <span>사전판매 3/8 시작이면 PDP·광고 소재는 3/5 확정이 필요합니다.</span>
-    <span>샘플이 2월 중순까지 없으면 인플루언서 콘텐츠는 출시 이후로 밀립니다 → 샘플 수량·입고일을 1월 안에 확정.</span>
-  </div>
-  <div class="tbl-wrap"><div id="gantt"></div></div>
-  <p class="foot">◆ = 마감·오픈 시점 · 진한 막대 = 사전판매·출시 핵심 일정 · 출시 후 시즌 이벤트는 <a href="#l-crm" data-sec="l-crm">이벤트·CRM</a> 탭</p>
+  <div class="sec-head"><span class="ix">P5 · 일정</span><h2>출시까지 주간 일정</h2><p class="fine">12월 4주 ~ 5월 · 빗금 = 설 연휴(2/6~2/9) · 진한 막대 = 사전판매·출시</p></div>
+  <div class="alert"><span class="ai">!</span><div><b>제품 준비 3월 말~4월 1주 → 사전판매(3월 2~3주)는 ‘예약 판매’</b><small>상세·주문서에 출고일(4월 1~2주) 명시 · 인플루언서·리뷰는 4월 중순부터 → 사전판매기는 촬영본·360° 뷰·시험성적으로 설득 · 촬영(1월 중순) → PDP 확정(3/5) 설 포함 약 6주 · 인증이 3월 전 없으면 보조금 시즌을 놓침</small></div></div>
+  <div class="tbl-wrap mt"><div id="gantt"></div></div>
 </section>
 
 <section id="l-dig">
-  <div class="sec-head"><span class="ix">P4 · 디지털</span><h2>디지털 마케팅 플랜 · 매드업</h2>
-    <p class="fine">매드업: AI 디지털 마케팅 회사 · 대표 솔루션 LEVER Xpert(데이터 수집·리포트 자동화, 소재 분석·추천, 운영 자동화, 전략 제안)</p></div>
-  <div class="grid g3 roles">
-    <div class="card"><div class="ck">매드업</div><ul class="dots"><li>매체 운영 대행(검색·SNS·동영상)</li><li>LEVER Xpert로 소재별 성과 일일 리포트</li><li>주 1회 소재 교체·예산 재배분 제안</li></ul></div>
-    <div class="card"><div class="ck">자사</div><ul class="dots"><li>촬영 원본·메시지·금지 표현 관리</li><li>가격·재고·이벤트 일정</li><li>CRM·수신동의 데이터</li></ul></div>
-    <div class="card"><div class="ck">공동</div><ul class="dots"><li>픽셀·전환 API·UTM 규칙(1월)</li><li>티징 2주 후 KPI 목표 확정</li><li>크리에이터 콘텐츠 2차 활용 광고</li></ul></div>
+  <div class="sec-head"><span class="ix">P6 · 디지털</span><h2>디지털 마케팅 · 매드업</h2><p class="fine">매드업 LEVER Xpert: 데이터 수집·리포트 자동화 · 소재 분석·추천 · 운영 자동화 · 전략 제안</p></div>
+  <div class="dfunnel" id="dFunnel"></div>
+  <div class="grid g3 mt">
+    <div class="card"><h3>역할 분담</h3><div class="roles3" id="roles"></div></div>
+    <div class="card"><h3>단계별 예산 <small>가정</small></h3><div id="phaseBudget"></div></div>
+    <div class="card"><h3>매드업 브리프 <small>1/8 전달</small></h3><div class="checks" id="brief"></div></div>
   </div>
-  <h3 class="sub-h">단계별 운영</h3>
-  <div class="tbl-wrap"><table class="rowfoc dig" id="digT"></table></div>
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card">
-      <h3>검색 키워드 묶음</h3>
-      <div class="kw" id="kwBox"></div>
-      <p class="foot">경쟁 브랜드 키워드는 상표 노출·비교 광고 표현 검토 후 사용</p>
-    </div>
-    <div class="card">
-      <h3>매드업 브리프 체크리스트 <small>1월 8일 전달</small></h3>
-      <ol class="todo">
-        <li>목표·KPI 정의(단계별)</li><li>타깃: 신혼·첫 독립·이사 가구, 디자인 관여층</li><li>소재 원천 일정: 촬영 1월 중순, 편집본 2월 초</li><li>랜딩: 사전알림 페이지(2/15), 판매 페이지(3/8)</li><li>예산·단계별 비율</li><li>금지 표현: ‘최고·1위’(실증 전), 근거 없는 감량률</li>
-      </ol>
-    </div>
-  </div>
+  <div class="card mt"><h3>검색 키워드 묶음</h3><div class="kw" id="kwBox"></div><p class="foot">경쟁 브랜드 키워드는 상표·비교광고 표현 검토 후 사용</p></div>
 </section>
 
 <section id="l-inf">
-  <div class="sec-head"><span class="ix">P5 · 인플루언서</span><h2>인플루언서 마케팅 플랜</h2></div>
-  <div class="verdict" style="margin-bottom:12px">
-    <div class="vk">원칙</div>
-    <div><b>‘보여주는’ 살림·인테리어 크리에이터 + ‘검증하는’ 비교 리뷰 크리에이터</b>
-      <ul class="dots"><li>유명인 추천 신뢰가 흔들리는 중: 다나와가 연예인·유튜버 추천 음식물처리기를 직접 비교 검증하는 기획을 냄(2026.4)</li><li>구독자 수는 보도 시점 기준 → 섭외 전 현재 지표·최근 조회수 재확인</li></ul></div>
+  <div class="sec-head"><span class="ix">P7 · 인플루언서</span><h2>인플루언서 마케팅</h2></div>
+  <div class="hero sub">
+    <div class="hero-msg"><small>원칙</small><b>‘보여주는’ 살림·인테리어 + ‘검증하는’ 비교 리뷰</b><span>유명인 추천 피로: 다나와가 연예인·유튜버 추천 음식물처리기를 직접 비교 검증(2026.4)</span></div>
+    <div class="pyr2" id="tierPyr"></div>
   </div>
-  <div class="tbl-wrap"><table class="rowfoc inf" id="infT"></table></div>
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card">
-      <h3>예상 비용 <small>공개 자료 기준 · 메가·매크로는 견적 필요</small></h3>
-      <div class="tbl-wrap"><table id="infCost"></table></div>
-      <p class="foot">마이크로 단가: 태그바이(1만~10만 팔로워 10~100만 원) · 뮤즈바이 2026 집행 데이터(인스타 숏폼 1인 10만 원대~100만 원 이상, 평균 조회 10만 회 이상 80만 원~)</p>
-    </div>
-    <div class="card">
-      <h3>계약·표시 체크</h3>
-      <ul class="dots">
-        <li><b>제외·주의</b>: 잇섭(린클 협업 영상), 주연(미닉스 더 플렌더 PRO 콘텐츠) → 경쟁사 협업 이력·독점 기간 확인</li>
-        <li><b>광고 표시</b>: 경제적 이해관계 공개 4원칙(접근성·인식 가능성·명확성·언어 동일성)</li>
-        <li><b>블로그 후기</b>: 제목 또는 첫 부분에 공개(2024.12.1 시행)</li>
-        <li><b>계약 조건 통일</b>: 2차 활용·활용 기간·파트너십 광고·수정 범위를 같게 맞춘 뒤 단가 비교</li>
-        <li><b>성능 표현</b>: ‘최고’는 시험성적서 확보 후에만 대본에 포함</li>
-      </ul>
-    </div>
+  <div class="icards mt" id="infCards"></div>
+  <div class="grid g2 mt">
+    <div class="card"><h3>예상 비용 <small>공개 자료 기준</small></h3><div id="infCost"></div><p class="foot">마이크로: 태그바이(1만~10만 팔로워 10~100만 원) · 뮤즈바이 2026(인스타 숏폼 10만 원대~100만 원+) · 메가·매크로는 견적</p></div>
+    <div class="card"><h3>계약·표시 체크</h3><div class="checks" id="infCheck"></div></div>
   </div>
 </section>
 
 <section id="l-crm">
-  <div class="sec-head"><span class="ix">P6 · 이벤트·CRM</span><h2>구매 이벤트와 고객 관리</h2></div>
+  <div class="sec-head"><span class="ix">P8 · 이벤트·CRM</span><h2>구매 이벤트와 고객 관리</h2></div>
   <div class="subtabs" role="tablist"><button data-pane="p-ev" aria-selected="true">연간 이벤트</button><button data-pane="p-rv" aria-selected="false">리뷰 이벤트</button><button data-pane="p-jr" aria-selected="false">CRM 여정</button><button data-pane="p-lg" aria-selected="false">준수 사항</button></div>
   <div class="pane on" id="p-ev">
     <div class="season" id="season"></div>
-    <div class="tbl-wrap" style="margin-top:12px"><table class="rowfoc" id="evT"></table></div>
+    <div class="evcards mt" id="evCards"></div>
   </div>
   <div class="pane" id="p-rv">
-    <div class="grid g3">
-      <div class="card"><div class="ck">기본 · 전원</div><b>몰 구매평(포토·영상)</b><ul class="dots"><li>작성자 전원 적립금</li><li>쇼핑몰 구매 후기 적립금은 광고 표시 대상 아님</li></ul></div>
-      <div class="card"><div class="ck">심화 · 추첨</div><b>한 달 사용기 (SNS·블로그)</b><ul class="dots"><li>우수작 추첨: 필터 1년분 등</li><li>추첨·우수 후기 선정 = ‘미래·조건부 대가’ → #광고 표시 필수 안내</li></ul></div>
-      <div class="card"><div class="ck">초기 · 3월</div><b>얼리 리뷰어 (사전구매자)</b><ul class="dots"><li>출시 4주 안 리뷰 확보가 목표</li><li>임직원 후기는 ‘임직원’ 명시, 오픈마켓 구매평 집계에서 제외 권장</li></ul></div>
+    <div class="rv3">
+      <div class="rvc"><span class="rk">1</span><b>몰 구매평</b><small>포토·영상 작성자 전원 적립금</small><em class="tag ok">광고 표시 불필요</em></div>
+      <div class="rvc"><span class="rk">2</span><b>한 달 사용기</b><small>SNS·블로그 우수작 추첨 · 필터 1년분</small><em class="tag warn">#광고 표시 필수</em></div>
+      <div class="rvc"><span class="rk">3</span><b>얼리 리뷰어</b><small>사전구매자 · 출시 4주 안 리뷰 확보</small><em class="tag warn">임직원 후기는 ‘임직원’ 명시</em></div>
     </div>
-    <div class="callout" style="margin-top:12px"><b>리뷰에 꼭 넣어 달라고 할 장면</b><span>① 주방에 놓인 모습(디자인) ② 처리 전·후 사진(성능) ③ 필터 교체 장면(유지비)</span><span>→ PDP 근거 블록과 같은 순서라 그대로 PDP·광고에 재사용</span></div>
+    <h4 class="mini-h">리뷰에 꼭 담을 3장면 = PDP 근거와 같은 순서</h4>
+    <div class="scenes"><div><b>1</b>주방에 놓인 모습<small>디자인</small></div><div><b>2</b>처리 전·후 사진<small>성능</small></div><div><b>3</b>필터 교체 장면<small>유지비</small></div><div><b>4</b>보조금 신청 후기<small>실구매가</small></div></div>
   </div>
-  <div class="pane" id="p-jr">
-    <div class="tbl-wrap"><table class="rowfoc" id="jrT"></table></div>
-    <p class="foot">필터 주기 확정 후 ‘교체 알림’ 시점 고정 · 정보성 메시지에 광고 내용 섞지 않기</p>
-  </div>
-  <div class="pane" id="p-lg">
-    <div class="tbl-wrap"><table id="lgT"></table></div>
-  </div>
+  <div class="pane" id="p-jr"><div class="journey" id="journey"></div><p class="foot">정보성 메시지에 광고 내용 섞지 않기 · 필터 주기 확정 후 교체 알림 시점 고정</p></div>
+  <div class="pane" id="p-lg"><div class="legal" id="legal"></div></div>
 </section>
 <!-- ===================== /출시 플랜 ===================== -->
 
@@ -796,8 +882,19 @@ tr.tot td{background:var(--surface-2)}
       <li><a href="https://www.i-boss.co.kr/ab-6141-74329">정보통신망법 야간 기준·위탁 규정 (2026)</a></li>
       <li><a href="https://blog.bizgo.io/howto/spam-message-check/">비즈고 · 광고 메시지 체크리스트 (2026.12)</a></li>
       <li><a href="https://www.lawtalk.co.kr/posts/145052">로톡 · 배타적 표현과 실증 책임</a></li>
+      <li><a href="https://newyangs007.github.io/food-subsidy/">전국 음식물처리기 보조금 대동여지도 (2026 공고 77곳·83건, 2026-11-18 검증)</a></li>
+      <li><a href="https://newyangs007.github.io/food-subsidy/products/">보조금 대상 인증 제품 목록 (56개 모델)</a></li>
+      <li><a href="https://bestshop.lge.co.kr/shop/findBestshop">LG전자 베스트샵 매장찾기 (423곳, 2026-12-27 수집)</a></li>
+      <li><a href="https://www.lge.co.kr/kr/ebook/2026/march/os/catImage/637/20260304_os_catalogue.pdf">베스트샵 소형가전(OS) 카탈로그 2026년 3·4월호</a></li>
+      <li><a href="https://www.lge.co.kr/kr/ebook/2026/may/os/catImage/645/20260506_os_catalogue.pdf">베스트샵 소형가전(OS) 카탈로그 2026년 5·6월호</a></li>
+      <li><a href="https://www.lge.co.kr/kr/ebook/2026/july/OS/catImage/651/20260708_os_catalogue.pdf">베스트샵 소형가전(OS) 카탈로그 2026년 7·8월호</a></li>
+      <li><a href="https://www.lge.co.kr/story/newsroom/236049">LG전자 · 인테리어 가전 패키지 대상 품목</a></li>
+      <li><a href="https://economist.co.kr/article/view/ecn202607080064">이코노미스트 · 베스트샵 고덕점 혼수·입주 혜택 (2026.7)</a></li>
+      <li><a href="https://www.koreadaily.com/article/20260415171009719">베스트샵 강서본점 웨딩·이사 혜택 (2026.4)</a></li>
+      <li><a href="https://sports.khan.co.kr/article/202607311545003">스포츠경향 · 백화점 입점 11개 매장 단독 혜택 (2026.7)</a></li>
+      <li><a href="https://sports.khan.co.kr/article/202605040933003">스포츠경향 · 이케아 광명점 가구·가전 결합 매장 (2026.5)</a></li>
     </ul>
-    <p class="foot">자사 정보(디자인·성능·499,000원·일정)는 요청자 제공 내용이며, ‘성능 최상’은 실증 전 자사 주장으로 표기했습니다. 예산 비율은 계획용 가정입니다.</p>
+    <p class="foot">자사 정보(디자인·성능·499,000원·일정·제품 준비 3월 말~4월 1주·베스트샵 출시)는 요청자 제공 내용이며, ‘성능 최상’은 실증 전 자사 주장으로 표기했습니다. 예산 비율은 계획용 가정입니다.</p>
   </div>
 </section>
 <div class="pager" id="pager"></div>
@@ -1029,127 +1126,170 @@ const D3={must:['3D 필수','t-must'],opt:['3D 선택','t-opt'],'2d':['2D로 충
 
 let TAB='3l', GB=null, ROLE='all', PLAN='2', FST='ok', RSEL=null;
 
+
 /* ===================== 출시 플랜 ===================== */
-const OUR={price:499000,name:'자사 신제품'};
+const OUR={price:499000};
 const M3=['max','cubemega','zerofit','bitools'],M2=['mini','cube2','stone'];
 const avg=a=>a.reduce((s,id)=>s+P[id].cur,0)/a.length;
 const man=n=>(n/10000).toFixed(1)+'만';
-function renderLaunchFacts(){
- const a3=avg(M3),prem=Math.round((OUR.price/a3-1)*100),disc=Math.round((1-OUR.price/P.coway3.cur)*100);
- const a2=avg(M2),prem2=Math.round((OUR.price/a2-1)*100),disc2=Math.round((1-OUR.price/P.coway2.cur)*100);
- const set=(sel,t)=>document.querySelectorAll(sel).forEach(e=>e.textContent=t);
- set('#pPrem3, .pPrem3',`약 ${prem}%`);set('#pDisc3, .pDisc3',`약 ${disc}%`);
- const r3=M3.map(id=>P[id].cur),r2=M2.map(id=>P[id].cur);
- document.getElementById('cBand').textContent=`3L ${man(Math.min(...r3))}~${man(Math.max(...r3))}(코웨이 ${man(P.coway3.cur)}) · 2L ${man(Math.min(...r2))}~${man(Math.max(...r2))}(코웨이 ${man(P.coway2.cur)}) · 2026-11-20`;
- const d=M3.map(id=>(1-P[id].cur/P[id].list)*100);
- document.getElementById('cDisc').textContent=`3L 4종 모두 정가 대비 ${Math.floor(Math.min(...d))}~${Math.ceil(Math.max(...d))}% 낮게 판매`;
- document.getElementById('pxNote').innerHTML=`3L 주류 평균 실판매 ${man(a3)} 대비 +${prem}% · 코웨이 3L ${man(P.coway3.cur)} 대비 −${disc}%<br>2L로 나오면: 주류 평균 ${man(a2)} 대비 +${prem2}% · 코웨이 2L 대비 −${disc2}%<br>경쟁 3L 정가 대비 ${Math.floor(Math.min(...d))}~${Math.ceil(Math.max(...d))}% 할인 판매(2026-11-20 다나와)`;
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const $=id=>document.getElementById(id);
+function PX(){const a3=avg(M3),a2=avg(M2),d=M3.map(id=>(1-P[id].cur/P[id].list)*100),r3=M3.map(id=>P[id].cur),r2=M2.map(id=>P[id].cur);
+ return {a3,a2,prem:Math.round((OUR.price/a3-1)*100),disc:Math.round((1-OUR.price/P.coway3.cur)*100),prem2:Math.round((OUR.price/a2-1)*100),disc2:Math.round((1-OUR.price/P.coway2.cur)*100),dmin:Math.floor(Math.min(...d)),dmax:Math.ceil(Math.max(...d)),r3,r2};}
+const kpi=(v,l,s='')=>`<div class="kp"><b>${v}</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div>`;
+const chk=(arr)=>arr.map(([t,s,st])=>`<div class="ck1 ${st||''}"><i></i><div><b>${t}</b>${s?`<small>${s}</small>`:''}</div></div>`).join('');
+/* bar charts (single series, hover tooltip) */
+function vbars(el,labels,vals,hi,unit){const W=560,H=220,m={l:30,r:8,t:20,b:28},mx=Math.max(...vals),bw=(W-m.l-m.r)/vals.length;
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img">`;const ys=v=>H-m.b-v/mx*(H-m.t-m.b);
+ [0,Math.round(mx/2),mx].forEach(v=>{s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}"/><text class="ax" x="${m.l-6}" y="${ys(v)+4}" text-anchor="end">${v}</text>`;});
+ vals.forEach((v,i)=>{const x=m.l+i*bw+bw*.2,w=bw*.6,y=ys(v),on=hi.includes(i);
+  s+=`<g class="hb" data-tip="${labels[i]} · ${v}${unit}"><rect x="${m.l+i*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/><path d="M${x},${H-m.b} V${y+4} q0,-4 4,-4 h${w-8} q4,0 4,4 V${H-m.b} Z" fill="var(--accent)" opacity="${on?1:.35}"/>${on||v===mx?`<text class="vl" x="${x+w/2}" y="${y-6}" text-anchor="middle">${v}</text>`:''}<text class="ax" x="${x+w/2}" y="${H-m.b+16}" text-anchor="middle">${labels[i]}</text></g>`;});
+ el.innerHTML=s+'</svg><div class="tip"></div>';tipify(el);}
+function hbars(el,rows,unit,hiFn){const mx=Math.max(...rows.map(r=>r[1]));
+ el.innerHTML=rows.map(([k,v])=>`<div class="hbr" data-tip="${k} · ${v}${unit}"><span>${k}</span><i><em style="width:${v/mx*100}%;opacity:${hiFn&&hiFn(k)?1:.45}"></em></i><b>${v}</b></div>`).join('')+'<div class="tip"></div>';tipify(el);}
+function tipify(el){const tip=el.querySelector('.tip');el.querySelectorAll('[data-tip]').forEach(g=>{g.addEventListener('mousemove',ev=>{const r=el.getBoundingClientRect();tip.textContent=g.dataset.tip;tip.style.display='block';tip.style.left=Math.min(ev.clientX-r.left+12,r.width-170)+'px';tip.style.top=(ev.clientY-r.top+12)+'px';});g.addEventListener('mouseleave',()=>tip.style.display='none');});}
+
+/* ---------- P0 결론 ---------- */
+const ROAD=[['12월 중순','세일즈킷 1·2차','done'],['1/9','전략·인증·입점 확정',''],['1월 중순','제품 촬영',''],['2/15','사전알림 오픈',''],['3월 1주','임직원 예약',''],['3월 2~3주','사전판매 (예약)','key'],['3월 말~4월 1주','제품 입고·출고','key'],['4월 2주','베스트샵 전시',''],['5월 초','OS 카탈로그 5·6월호',''],['5월','봄 혼수 피크',''],['6~8월','여름 냄새',''],['9월','추석 · 가을 혼수','']];
+const BUDGET=[['디지털 광고 (매드업)',45],['인플루언서',20],['베스트샵 진열·POP·교육',15],['리뷰·이벤트 혜택',10],['콘텐츠 제작 (촬영·360°)',7],['CRM 도구·발송',3]];
+function renderSum(){const x=PX();
+ $('heroKpi').innerHTML=kpi('499,000원','판매가','한 가격 유지')+kpi(`+${x.prem}%`,'3L 주류 대비',`평균 실판매 ${man(x.a3)}`)+kpi(`−${x.disc}%`,'코웨이 3L 대비',man(P.coway3.cur))+kpi('4월 1주','출고 개시','제품 준비 3월 말~4월 1주');
+ $('road').innerHTML=ROAD.map(([d,t,s])=>`<div class="rd ${s}"><span>${d}</span><b>${t}</b></div>`).join('');
+ $('todoNow').innerHTML=chk([['용량·필터 주기·필터 가격','구매 고려 1순위 = 유지비'],['공인 비교시험 의뢰','‘최고 성능’ 근거 · 2월 결과'],['품질인증 + KC 일정','보조금 입장권 · 3월 전 확보'],['베스트샵 입점·OS 카탈로그 마감','하이프라자와 품번·진열 협의'],['매드업 브리프','1/8 전달'],['인플루언서 샘플 시점','제품 준비 후 4월 1주 발송']]);
+ $('kpiFunnel').innerHTML=[['2월','사전알림 신청 수'],['3월','신청자 → 예약 전환율'],['4월','출고 · 리뷰 수 · 평점'],['5월~','ROAS · 매장 판매 · 필터 재구매']].map(([a,b],i)=>`<div class="fn" style="--w:${100-i*14}%"><span>${a}</span><b>${b}</b></div>`).join('');
+ $('budget').innerHTML='<div class="stack">'+BUDGET.map(([k,v],i)=>`<i style="flex:${v};opacity:${1-i*.14}" title="${k} ${v}%"></i>`).join('')+'</div>'+BUDGET.map(([k,v],i)=>`<div class="lg"><i style="opacity:${1-i*.14}"></i><span>${k}</span><b>${v}%</b></div>`).join('')+'<p class="foot">총액 미정 · 비율은 계획용 가정값</p>';
+ renderPosMap();
 }
-const BUDGET=[['디지털 광고 (매드업)',50],['인플루언서',25],['리뷰·이벤트 혜택',10],['콘텐츠 제작 (촬영·360° 뷰)',10],['CRM 도구·발송',5]];
-const MST=[['12월 중순','세일즈킷 1·2차','done'],['1월 9일','전략·브리프 확정',''],['1월 중순','제품 촬영',''],['2월 15일','사전알림 오픈',''],['3월 1주','임직원 사전구매',''],['3월 2~3주','사전판매','key'],['3월 말','공식 출시','key'],['4~5월','리뷰·봄 혼수',''],['6~8월','여름 냄새',''],['9월','추석·가을 혼수','']];
-function renderSumExtras(){
- document.getElementById('budgetBars').innerHTML=BUDGET.map(([k,v])=>`<div class="bar"><span>${k}</span><i style="--w:${v*2}%"></i><b>${v}%</b></div>`).join('');
- document.getElementById('mstone').innerHTML=MST.map(([d,t,s])=>`<div class="ms ${s}"><span class="d">${d}</span><b>${t}</b>${s==='done'?'<small>완료</small>':''}</div>`).join('');
-}
-function renderPosMap(){
- const el=document.getElementById('posMap');if(!el)return;
- const W=600,H=330,m={l:44,r:18,t:16,b:38};
+function renderPosMap(){const el=$('posMap');const W=600,H=320,m={l:44,r:18,t:16,b:38};
  const x0=250000,x1=780000,xs=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),ys=v=>H-m.b-(v/3.4)*(H-m.t-m.b);
- const all=Object.keys(P),LP={mini:['middle',0,18],cube2:['middle',-4,-12],bitools:['middle',0,18],cubemega:['start',8,-8],coway2:['middle',0,-12],coway3:['middle',0,-12],max:['middle',0,18],stone:['middle',0,-12],zerofit:['middle',0,-12]};
- const r3=M3.map(id=>P[id].cur);
- let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="가격과 디자인 소구 포지셔닝 맵">`;
- s+=`<rect x="${xs(Math.min(...r3))}" y="${m.t}" width="${xs(Math.max(...r3))-xs(Math.min(...r3))}" height="${H-m.t-m.b}" fill="var(--surface-2)"/><text class="lbl2" x="${(xs(Math.min(...r3))+xs(Math.max(...r3)))/2}" y="${H-m.b-6}" text-anchor="middle">3L 주류 밴드</text>`;
- s+='<g class="gridl">'+[0,1,2,3].map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}"/>`).join('')+'</g>';
- s+='<g class="axis">'+[0,1,2,3].map(v=>`<text x="${m.l-8}" y="${ys(v)+4}" text-anchor="end">${v}</text>`).join('')+[300000,400000,500000,600000,700000].map(v=>`<text x="${xs(v)}" y="${H-m.b+18}" text-anchor="middle">${v/10000}만</text>`).join('')+`<text x="${W-m.r}" y="${H-4}" text-anchor="end">다나와 현재 최저가 →</text><text x="${m.l-34}" y="${m.t+2}" transform="rotate(-90 ${m.l-34} ${m.t+2})" text-anchor="end">디자인 소구 ↑</text></g>`;
- all.forEach(id=>{const p=P[id],x=xs(p.cur),y=ys(p.heat[8]),lp=LP[id]||['middle',0,-12];
-  s+=`<g class="pt" data-id="${id}"><circle cx="${x}" cy="${y}" r="7" fill="var(--${p.b})" stroke="var(--surface)" stroke-width="2"/><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><text class="lbl2" x="${x+lp[1]}" y="${y+lp[2]+4}" text-anchor="${lp[0]}">${p.short}</text></g>`;});
+ const LP={mini:['middle',0,18],cube2:['middle',-4,-12],bitools:['middle',0,18],cubemega:['start',8,-8],coway2:['middle',0,-12],coway3:['middle',0,-12],max:['middle',0,18],stone:['middle',0,-12],zerofit:['middle',0,-12]};
+ const r3=PX().r3,lo=xs(Math.min(...r3)),hi=xs(Math.max(...r3));
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="포지셔닝 맵"><rect x="${lo}" y="${m.t}" width="${hi-lo}" height="${H-m.t-m.b}" fill="var(--surface-2)"/><text class="ax" x="${(lo+hi)/2}" y="${H-m.b-6}" text-anchor="middle">3L 주류 밴드</text>`;
+ [0,1,2,3].forEach(v=>{s+=`<line class="gl" x1="${m.l}" x2="${W-m.r}" y1="${ys(v)}" y2="${ys(v)}"/><text class="ax" x="${m.l-8}" y="${ys(v)+4}" text-anchor="end">${v}</text>`;});
+ [300000,400000,500000,600000,700000].forEach(v=>{s+=`<text class="ax" x="${xs(v)}" y="${H-m.b+18}" text-anchor="middle">${v/10000}만</text>`;});
+ s+=`<text class="ax" x="${W-m.r}" y="${H-4}" text-anchor="end">다나와 현재 최저가 →</text>`;
+ Object.keys(P).forEach(id=>{const p=P[id],x=xs(p.cur),y=ys(p.heat[8]),lp=LP[id]||['middle',0,-12];
+  s+=`<g data-tip="${p.short} · ${won(p.cur)} · 디자인 소구 ${p.heat[8]}/3"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="7" fill="var(--${p.b})" stroke="var(--surface)" stroke-width="2"/><text class="lbl2" x="${x+lp[1]}" y="${y+lp[2]+4}" text-anchor="${lp[0]}">${p.short}</text></g>`;});
  const ox=xs(OUR.price),oy=ys(3);
- s+=`<g class="pt" data-id="our"><circle cx="${ox}" cy="${oy}" r="11" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${ox}" cy="${oy}" r="4.5" fill="var(--ink)"/><text class="lbl" x="${ox+16}" y="${oy+5}">자사 499,000원 (목표)</text></g>`;
- s+='</svg>';
- el.innerHTML=s+'<div class="tip"></div>';
- const tip=el.querySelector('.tip');
- el.querySelectorAll('.pt').forEach(g=>{g.addEventListener('mousemove',ev=>{const id=g.dataset.id,r=el.getBoundingClientRect();
-  tip.innerHTML=id==='our'?'<b>자사 신제품</b><br>499,000원 · 목표: 디자인 3 + 성능 실증':`<b>${P[id].short}</b><br>현재 최저가 ${fmt(P[id].cur)}<br>디자인 소구 ${P[id].heat[8]} / 3`;
-  tip.style.display='block';tip.style.left=Math.min(ev.clientX-r.left+12,r.width-180)+'px';tip.style.top=(ev.clientY-r.top+12)+'px';});
-  g.addEventListener('mouseleave',()=>tip.style.display='none');});
+ s+=`<g data-tip="자사 · 499,000원 · 목표: 디자인 3 + 성능 실증"><circle cx="${ox}" cy="${oy}" r="11" fill="none" stroke="var(--ink)" stroke-width="2.5"/><circle cx="${ox}" cy="${oy}" r="4.5" fill="var(--ink)"/><text class="lbl" x="${ox+16}" y="${oy+5}">자사 499,000원</text></g></svg><div class="tip"></div>`;
+ el.innerHTML=s;tipify(el);}
+
+/* ---------- P1 3C ---------- */
+function renderC3(){const x=PX();const st=(v,l,src,href)=>`<div class="st"><b>${v}</b><span>${l}</span>${src?`<a href="${href}" target="_blank" rel="noopener">${src}</a>`:''}</div>`;
+ $('c3').innerHTML=`<div class="c3c"><div class="c3h"><span>C</span>Customer · 고객</div>${st('1조 원','2026 시장 전망 (2023 2,000억)','뉴데일리 2026.3','https://biz.newdaily.co.kr/site/data/html/2026/03/19/2026031900133.html')}${st('+3.7%','2년 검색 증가 · 가전 19개 중 2곳뿐','리스닝마인드 2026','https://eopla.net/magazines/46931')}${st('37.9%','검색 중 가격·구매처 탐색 비중','한국경제 2026.4','https://www.hankyung.com/article/202604202025g')}${st('5월 12.2%','예식 최다 월 · 6월 11.3%, 4월 10.3%','소비자원 2026.8','https://www.newsis.com/view/NISX20260804_0003736206')}${st('1~3월','월 이동자 56.8만~61.5만 (5~9월 44만대)','국가데이터처 인용','https://inside.ampm.co.kr/insight/61967')}</div>
+ <div class="c3c"><div class="c3h"><span>C</span>Competitor · 경쟁</div>${st('68%','미닉스 38% + 쿠쿠 30% (다나와 판매 2026.4)','다나와','https://plan.danawa.com/mobile/info/index.php?nPlanSeq=12548')}${st(`${man(Math.min(...x.r3))}~${man(Math.max(...x.r3))}`,'3L 주류 실판매 (코웨이 '+man(P.coway3.cur)+')','본 리포트 가격','#price')}${st(`${x.dmin}~${x.dmax}%`,'3L 정가 대비 할인 판매','본 리포트 가격','#price')}${st('레드닷·iF','코웨이 미생물형 2026 본상 → 디자인 경쟁','한국경제 2026.10','https://www.hankyung.com/article/202610017494P')}${st('인증 등재','스마트카라 8 · 에코웨일 6 · 쿠첸 3 · 미닉스 2 모델','보조금 대동여지도','https://newyangs007.github.io/food-subsidy/products/')}</div>
+ <div class="c3c"><div class="c3h"><span>C</span>Company · 자사</div>${st('499,000원','디자인 프리미엄 · 분쇄건조 성능 (실증 필요)')}${st('4월 1주','제품 준비 3월 말~4월 1주 → 출고 개시')}${st('423곳','LG전자 베스트샵 전시 + OS 카탈로그','베스트샵 매장찾기','https://bestshop.lge.co.kr/shop/findBestshop')}${st('12월 중순','세일즈킷 1·2차 완료 · 촬영 1월 중순')}<div class="st gap"><b>미확정 4</b><span>용량 · 필터 주기·가격 · 품질인증/KC · A/S망</span></div></div>`;
+ document.querySelectorAll('.pPrem3').forEach(e=>e.textContent=`약 ${x.prem}%`);document.querySelectorAll('.pDisc3').forEach(e=>e.textContent=`약 ${x.disc}%`);}
+
+/* ---------- P2 4P ---------- */
+function renderP4(){const x=PX();const c=(L,t,big,bl,src)=>`<div class="p4c"><div class="p4l">${L}</div><div class="p4t">${t}</div><div class="p4b">${big}</div><ul class="dots">${bl.map(b=>`<li>${b}</li>`).join('')}</ul>${src?`<small>${src}</small>`:''}</div>`;
+ $('p4').innerHTML=c('P','Product','디자인 · 성능 · 유지비',['USP 순서: ① 360° 디자인 ② 표준 음식물 비교시험 ③ 필터 연간 비용','PDP = <a href="#proposal" data-sec="proposal">2안 디자인 프리미엄형</a> 7블록','품질인증 + KC → 보조금 대상'],'구매 고려 1순위 유지비 · 디자인 체험 PDP 공백')
+ +c('P','Price','499,000원',[`3L 주류 +${x.prem}% · 코웨이 3L −${x.disc}%`,'정가 부풀린 할인 대신 한 가격 · 혜택은 필터·보증','보조금 지역 실구매가 149,700~349,300원'],`경쟁 3L 정가 대비 ${x.dmin}~${x.dmax}% 할인 판매(2026-11-20)`)
+ +c('P','Place','온라인 + LG 베스트샵',['1차: 자사몰 · 네이버 브랜드스토어 · 쿠팡','오프라인: <a href="#l-lg" data-sec="l-lg">베스트샵 423곳 · OS 카탈로그</a>','2차: 오늘의집 · 29CM (봄 혼수)'],'29CM 결혼·이사 기획전 운영(2025.9)')
+ +c('P','Promotion','4개 축',['<a href="#l-dig" data-sec="l-dig">디지털·매드업</a>','<a href="#l-inf" data-sec="l-inf">인플루언서</a>','<a href="#l-sub" data-sec="l-sub">보조금 지도</a> · <a href="#l-crm" data-sec="l-crm">이벤트·CRM</a>'],'');}
+
+/* ---------- P3 보조금 ---------- */
+const SUB={months:['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월'],mv:[17,6,25,6,3,2,1,7,5,7,4],
+ sido:[['서울',23],['부산',12],['인천',8],['경남',7],['강원',6],['경북',6],['대전',4],['경기',3],['충남',3],['전남광주',3],['충북',2]],
+ brand:[['스마트카라',8],['에코웨일(쿠쿠)',6],['린클',5],['루펜',5],['에코체',3],['쿠첸',3],['미닉스',2],['쿠쿠',2]],
+ sc:[['서울 자치구형','30% · 최대 21만','서울 19곳',.30,210000],['인천·경북 등','50% · 최대 30만','19건',.50,300000],['부산·대전형','70% · 최대 70만','17건',.70,700000]]};
+const FLOW=[['1','인증 확보','품질인증 1종 + KC','~2월'],['2','지자체 목록 반영','담당부서에 인증서 송부','1~3월'],['3','지도 등록','‘등록 제품’ 배지 · 계산기','2월'],['4','공고 감지','2시간마다 230곳 점검 → 알림','상시'],['5','지역 공략','지역 타깃 광고 · 근처 베스트샵','공고 시'],['6','신청 지원','영수증·설치·명판 사진 키트','구매 후']];
+const ACTS=[['지역 타깃 광고','매드업','공고가 열린 시·군·구만 지역 타깃 검색·SNS 광고: “OO구 보조금 적용 시 실구매가”','공고 오픈 즉시'],
+ ['우리 동네 계산기','자사몰·PDP','PDP·자사몰에 지원율 입력 → 실구매가 계산, 지도 링크','2월'],
+ ['공고 알림 신청','CRM','사전알림 때 거주 시·군·구 선택 수집 → 공고 열리면 알림(광고 동의자)','2/15~'],
+ ['베스트샵 연계','매장','지도의 ‘접수 중 지역 베스트샵 상담예약’ → 해당 매장 POP·진열 우선','4월~'],
+ ['검색·AI 노출','콘텐츠','지역별 공고 페이지(/r/)·RSS·llms.txt → ‘OO구 음식물처리기 보조금’ 검색 유입','상시'],
+ ['신청 서류 키트','CS','구매 직후 알림톡: 영수증·설치 사진·명판 사진 가이드','구매 후']];
+function renderSub(){const x=PX();
+ $('subKpi').innerHTML=kpi('77곳','2026 공고 지자체','230곳 중 33%')+kpi('58%','1~3월 접수 시작','83건 중 48건')+kpi('152곳','공고 지역 안 베스트샵','67개 시·군·구')+kpi('149,700원','최저 실구매가','70% 지원 지역');
+ vbars($('subMonth'),SUB.months,SUB.mv,[0,1,2],'건');
+ $('subPrice').innerHTML=SUB.sc.map(([n,c,cnt,r,cap])=>{const sub=Math.min(OUR.price*r,cap),pay=OUR.price-sub;return `<div class="spr"><div class="sph"><b>${n}</b><span>${c} · ${cnt}</span></div><div class="spb"><i class="pay" style="flex:${pay}">${won(pay)}</i><i class="sub" style="flex:${sub}">보조금 ${won(sub)}</i></div></div>`;}).join('')+'<div class="splg"><span><i class="pay"></i>본인 부담</span><span><i class="sub"></i>보조금</span></div>';
+ hbars($('subSido'),SUB.sido,'곳',k=>['서울','부산','인천'].includes(k));
+ hbars($('subBrand'),SUB.brand,'개 모델',()=>true);
+ $('subFlow').innerHTML=FLOW.map(([n,t,s,w])=>`<div class="f6"><span>${n}</span><b>${t}</b><small>${s}</small><em>${w}</em></div>`).join('');
+ $('subActs').innerHTML=ACTS.map(([t,o,s,w])=>`<div class="act"><div class="ah"><b>${t}</b><span class="own">${o}</span></div><p>${s}</p><em>${w}</em></div>`).join('');
+ $('subCert').innerHTML=chk([['품질인증 1개 이상','단체표준 · 환경표지 · K마크 · Q마크 중 하나'],['KC 안전인증','전기용품'],['가정용 소형감량기','건조·분쇄 또는 미생물 · 디스포저 제외'],['인증 유효기간','2027년 신청기간까지 남아 있는지'],['지자체 목록 반영 문의','담당부서에 인증서 송부'],['소비자 제출 서류','영수증·설치 사진·명판 사진 준비']]);}
+
+/* ---------- P4 베스트샵 ---------- */
+const LGOPT=[['A','밥솥 근처','소형가전 존',[1,2,1,1,3],'보조','POP·카탈로그만',['밥솥 주력 브랜드 쿠쿠·쿠첸이 음식물처리기 경쟁사 → 바로 비교','소형가전 매대에선 49.9만 원이 고가로 보임']],
+ ['B','주방 연관 진열','식기세척기·정수기·인덕션 옆',[3,3,3,3,2],'기본','전 매장 기본',['혼수·입주·이사 상담 동선과 같음','LG ‘인테리어 가전 패키지’ 대상: 식기세척기·전기레인지·정수기','싱크대 옆 ‘꺼내 둔 모습’으로 디자인 연출']],
+ ['C','별도 체험존','단독 데모 테이블',[3,3,2,2,1],'한시','출시 4~6주 거점 매장',['작동 소음·건조 결과물을 직접 확인 → 성능 실증','비용·운영 부담 → 거점 매장 한정']]];
+const LGCRIT=['고객 맥락','디자인 연출','경쟁 비교 회피','패키지 연결','비용 부담 낮음'];
+const OSCAT=[['3·4월호','3월 초','출시 예정 소개','stretch'],['5·6월호','5월 초','출시 메인 페이지','key'],['7·8월호','7월 초','여름 냄새',''],['9·10월호','9월 초','추석 · 가을 혼수',''],['11·12월호','11월 초','연말 · 필터','']];
+const LGKIT=[['실물 + 결과물 샘플','처리 전·후 건조물 아크릴 케이스'],['360° 뷰 QR','PDP 360° 뷰로 연결'],['보조금 POP','지역 지원율 → 실구매가, 지도 QR'],['1분 판매 스크립트','디자인 → 성능 시험 → 유지비 → 보조금'],['OS 카탈로그','주방가전 섹션 · 비치용']];
+function renderLG(){
+ $('lgKpi').innerHTML=kpi('423곳','베스트샵 매장','베스트샵 355 · 백화점·몰 68')+kpi('152곳','2026 보조금 지역 안 매장','67개 시·군·구')+kpi('격월','OS 카탈로그','베스트샵 소형가전 카탈로그')+kpi('4월 2주','전시 시작','제품 입고 후');
+ $('lgOpt').innerHTML=LGOPT.map(([k,t,s,sc,tag,use,why])=>`<div class="opt ${tag==='기본'?'optbest':''}"><div class="oh"><span class="ok">${k}</span><div><b>${t}</b><small>${s}</small></div><em class="tag ${tag==='기본'?'ok':tag==='한시'?'warn':'na'}">${tag}</em></div>
+  <div class="osc">${LGCRIT.map((c,i)=>`<div><span>${c}</span><i>${[1,2,3].map(n=>`<em class="${n<=sc[i]?'on':''}"></em>`).join('')}</i></div>`).join('')}</div>
+  <div class="ouse">${use}</div><ul class="dots">${why.map(w=>`<li>${w}</li>`).join('')}</ul></div>`).join('');
+ $('osCat').innerHTML=OSCAT.map(([n,d,t,s])=>`<div class="osi ${s}"><b>${n}</b><span>${d} 발행</span><small>${t}</small>${s==='stretch'?'<em>마감 확인 시</em>':''}</div>`).join('');
+ $('lgKit').innerHTML=chk(LGKIT);
 }
-/* Gantt */
-const GW0=new Date(2026,11,21),GWN=18;
+
+/* ---------- P5 일정 ---------- */
+const GW0=new Date(2026,11,21),GWN=23;
 const gw=d=>{const [mm,dd]=d.split('/').map(Number);const y=mm===12?2026:2027;return Math.floor((new Date(y,mm-1,dd)-GW0)/864e5/7);};
 const GANTT=[
- ['기반',[['세일즈킷 1·2차','12/21','12/21','done','완료(12월 중순)'],['포지셔닝·가격·채널 확정','12/28','1/8'],['공인 비교시험 의뢰→결과','1/4','2/12'],['디자인 IP 점검','1/4','1/22']]],
- ['콘텐츠',[['제품 촬영 (사진·영상)','1/11','1/22'],['리터칭·편집','1/25','2/5'],['PDP·광고 소재 제작','2/1','3/5','','◆3/5 확정'],['360° 디자인 뷰','2/1','2/26']]],
- ['디지털',[['매드업 브리프·계정·픽셀','1/4','1/29','','◆1/8 브리프'],['사전알림 랜딩 오픈','2/15','2/15','ms'],['티징 광고','2/15','3/7'],['사전판매 광고','3/8','3/21','key'],['출시 광고','3/22','4/25']]],
- ['인플루언서',[['후보·견적','1/4','1/22'],['계약','1/25','2/12'],['샘플 발송·사용','2/15','3/14'],['콘텐츠 공개','3/15','4/11']]],
- ['판매·이벤트',[['임직원 사전구매','3/1','3/5'],['사전판매','3/8','3/21','key'],['출시·런칭 라이브','3/22','4/4','key'],['리뷰 이벤트','3/22','4/25']]],
- ['CRM',[['수신동의·메시지 설계','1/18','2/12'],['사전알림 고객 관리','2/15','3/7'],['구매 후 여정 가동','3/8','4/25']]]
-];
-function renderGantt(){
- const wk=[...Array(GWN)].map((_,i)=>{const d=new Date(GW0.getTime()+i*7*864e5);return `${d.getMonth()+1}/${d.getDate()}`;});
- const seol=[gw('2/6'),gw('2/9')];
- let h=`<table class="gantt"><thead><tr><th class="lh" style="min-width:64px">분야</th><th class="lh" style="min-width:170px">업무</th>${wk.map((w,i)=>`<th class="wk ${i>=seol[0]&&i<=seol[1]?'hol':''}">${w}${i===seol[0]?'<br><small>설</small>':''}</th>`).join('')}</tr></thead><tbody>`;
+ ['기반',[['세일즈킷 1·2차','12/21','12/21','done','완료(12월 중순)'],['포지셔닝·가격·채널 확정','12/28','1/8'],['공인 비교시험','1/4','2/12'],['디자인 IP 점검','1/4','1/22']]],
+ ['제품',[['제품 입고·출고 준비','3/29','4/9','key','3월 말~4월 1주']]],
+ ['콘텐츠',[['제품 촬영','1/11','1/22'],['리터칭·편집','1/25','2/5'],['PDP·광고 소재','2/1','3/5','','◆3/5 확정'],['360° 디자인 뷰','2/1','2/26']]],
+ ['보조금',[['품질인증·KC 확보','12/28','2/26'],['지자체 목록 반영 문의','1/18','3/5'],['지도 등록·계산기','2/1','2/12'],['지역 타깃 광고','3/8','5/23']]],
+ ['베스트샵',[['입점·품번·카탈로그 협의','1/11','2/12'],['진열 집기·POP 제작','3/1','3/26'],['판매사원 교육','4/5','4/9'],['전시 (거점 체험존 4~6주)','4/12','5/23','key','◆4/12 전시'],['OS 카탈로그 5·6월호','3/29','5/6','','◆5/6 발행']]],
+ ['디지털',[['매드업 브리프·픽셀','1/4','1/29','','◆1/8 브리프'],['사전알림 오픈','2/15','2/15','ms'],['티징 광고','2/15','3/7'],['사전판매 광고','3/8','3/21','key'],['출시 광고','4/5','5/23']]],
+ ['인플루언서',[['후보·견적','1/4','1/22'],['계약','1/25','2/26'],['샘플 발송','4/5','4/16','','제품 준비 후'],['콘텐츠 공개','4/19','5/16']]],
+ ['판매·이벤트',[['임직원 예약','3/1','3/5'],['사전판매 (예약)','3/8','3/21','key','출고일 명시'],['출고·출시 이벤트','4/5','4/18','key'],['리뷰 이벤트','4/12','5/23']]],
+ ['CRM',[['수신동의·메시지 설계','1/18','2/12'],['사전알림 고객 관리','2/15','3/7'],['예약 고객 출고 안내','3/22','4/9'],['구매 후 여정','4/5','5/23']]]];
+function renderGantt(){const wk=[...Array(GWN)].map((_,i)=>{const d=new Date(GW0.getTime()+i*7*864e5);return `${d.getMonth()+1}/${d.getDate()}`;});const seol=[gw('2/6'),gw('2/9')];
+ let h=`<table class="gantt"><thead><tr><th class="lh">분야</th><th class="lh">업무</th>${wk.map((w,i)=>`<th class="wk ${i>=seol[0]&&i<=seol[1]?'hol':''}">${w}${i===seol[0]?'<br><small>설</small>':''}</th>`).join('')}</tr></thead><tbody>`;
  GANTT.forEach(([grp,rows])=>rows.forEach((r,ri)=>{const [t,a,b,k,note]=r,s=gw(a),e=gw(b);
   h+=`<tr>${ri===0?`<td class="cat" rowspan="${rows.length}">${grp}</td>`:''}<th class="row">${t}${note?`<small class="gn">${note}</small>`:''}</th>`;
-  for(let i=0;i<GWN;i++){const hol=i>=seol[0]&&i<=seol[1]?' hol':'';
-   if(i===s){const span=Math.max(1,e-s+1);h+=`<td colspan="${span}" class="gb${hol}"><span class="g ${k==='ms'?'gm':k||''}">${k==='ms'?'◆ '+a:k==='done'?'✓':''}</span></td>`;i+=span-1;}
-   else h+=`<td class="${hol.trim()}"></td>`;}
+  for(let i=0;i<GWN;i++){const hol=i>=seol[0]&&i<=seol[1]?'hol':'';if(i===s){const span=Math.max(1,e-s+1);h+=`<td colspan="${span}" class="gb ${hol}"><span class="g ${k==='ms'?'gm':k||''}">${k==='ms'?'◆ '+a:k==='done'?'✓':''}</span></td>`;i+=span-1;}else h+=`<td class="${hol}"></td>`;}
   h+='</tr>';}));
- document.getElementById('gantt').innerHTML=h+'</tbody></table>';
-}
-/* Digital */
-const DIG=[['티징','2/15~3/7','사전알림 신청 모으기','인스타 릴스·메타, 유튜브 쇼츠, 네이버 GFA<br><small>디자인 영상 6~15초</small>','신청 수 · 신청당 비용','디자인 컷 vs 성능 실측 컷 A/B · LEVER 소재별 일일 리포트'],
- ['사전판매','3/8~3/21','신청자 → 구매 전환','신청자·방문자 리타겟팅, 네이버 브랜드검색·검색광고, 쇼핑검색','전환율 · 주문 수','동의 범위 내 신청자 오디언스 · 키워드 세팅'],
- ['출시','3/22~4/30','판매 확대·리뷰 축적','검색·쇼핑, 메타 전환, 유튜브, 크리에이터 파트너십 광고','ROAS · CPA · 리뷰 수','크리에이터 콘텐츠 2차 활용 광고 · 주간 소재 교체'],
- ['시즌','5월~12월','시즌 수요 선점','혼수·이사·여름 냄새·추석 선물 키워드, 리타겟팅','ROAS · 필터 재구매','시즌 소재 교체 · 예산 재배분 제안']];
-const KW=[['브랜드','자사 브랜드명','자사 제품명'],['카테고리','음식물처리기','음식물처리기 추천','분쇄건조 음식물처리기'],['문제','음식물쓰레기 냄새','초파리','음쓰 보관'],['시즌','혼수 가전','신혼 가전','이사 가전','추석 선물'],['비교','음식물처리기 비교','디자인 음식물처리기','경쟁 브랜드명(검토 후)']];
-function renderDigital(){
- document.getElementById('digT').innerHTML='<thead><tr><th class="lh">단계</th><th>기간</th><th class="lh">목표</th><th class="lh">매체·형식</th><th class="lh">KPI</th><th class="lh">매드업 액션</th></tr></thead><tbody>'+DIG.map(r=>`<tr><th class="row">${r[0]}</th><td>${r[1]}</td><td class="lt">${r[2]}</td><td class="lt">${r[3]}</td><td class="lt">${r[4]}</td><td class="lt">${r[5]}</td></tr>`).join('')+'</tbody>';
- document.getElementById('kwBox').innerHTML=KW.map(([g,...k])=>`<div class="kwr"><span class="ctag">${g}</span>${k.map(x=>`<span class="kwc">${x}</span>`).join('')}</div>`).join('');
-}
-/* Influencer */
-const INF=[
- ['하미마미','살림·청소 (감성 영상·ASMR)','약 278만<br><small>2026.1 보도</small>','고급스러운 살림 장면 → 생활 속 디자인 노출','출시 주차 브랜디드 1편 + 쇼츠 2편','30~40대 살림 관여층','견적 필요','https://news.tf.co.kr/read/ogmeta/2280688.htm'],
- ['정리마켓','정리·수납','약 72만<br><small>2026 보도</small>','공간별 정리 팁·제품 리뷰 → ‘좁은 주방에 두기’ 증명','주방 정리 편 PPL','신혼·이사 가구','견적 (매크로: 원고료 100만 원 이상이 일반적)','https://news.tf.co.kr/read/ogmeta/2280688.htm'],
- ['ggyonghouse','셀프 인테리어','40만+<br><small>2026.3 보도</small>','리모델링 서사 · 강마루 협업 영상 70만+ 조회','주방 완성 장면에 제품 배치','첫 독립·리모델링 2030','견적 (매크로)','https://news.tf.co.kr/read/ogmeta/2307082.htm'],
- ['귀곰','생활용품 ‘내돈내산’ 리뷰','약 50만<br><small>2022 보도 · 재확인</small>','음식물처리기 비교 영상 이력 → 성능 검증 역할','제품 제공 + 독립 비교 리뷰 (결과 통제 불가 전제)','비교 검색층','제품 제공 중심, 협의','https://news.tf.co.kr/read/livingculture/1986511.htm'],
- ['오하셀','인테리어 배치·컬러','약 5만<br><small>2026.3 보도</small>','시공 없이 공간 바꾸기 → 오브제로서의 제품','유튜브·인스타 1편','인테리어 관여층','10~100만 원 (마이크로)','https://news.tf.co.kr/read/ogmeta/2307082.htm'],
- ['마이크로 20~30명','인스타 신혼·주방 인테리어','1만~10만','릴스 디자인 노출 → 파트너십 광고 소재','릴스 1편','신혼·첫 독립','1인 10만 원대~100만 원+',''],
- ['블로그 체험단 30~50명','네이버 블로그','–','검색 결과 후기 확보','한 달 사용기','검색 비교층','제품 제공','']];
-const INFC=[['메가 (하미마미급)','1명','공개 기준 없음','견적'],['매크로 (정리마켓·ggyonghouse급)','3명','원고료 100만 원 이상','300만 원~'],['마이크로','25명','10~100만 원','250만~2,500만 원'],['블로그 체험단','40명','제품 제공','판매가 기준 1,996만 원<br><small>원가 기준 재산정</small>']];
-function renderInf(){
- document.getElementById('infT').innerHTML='<thead><tr><th class="lh">후보</th><th class="lh">분야</th><th>규모</th><th class="lh">맞는 이유</th><th class="lh">역할·형식</th><th class="lh">타깃</th><th class="lh">예상 비용</th></tr></thead><tbody>'+INF.map(r=>`<tr><th class="row">${r[7]?`<a href="${r[7]}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]}</th><td class="lt">${r[1]}</td><td>${r[2]}</td><td class="lt">${r[3]}</td><td class="lt">${r[4]}</td><td class="lt">${r[5]}</td><td class="lt">${r[6]}</td></tr>`).join('')+'</tbody>';
- document.getElementById('infCost').innerHTML='<thead><tr><th class="lh">구분</th><th>인원</th><th class="lh">단가 근거</th><th class="lh">예상 비용</th></tr></thead><tbody>'+INFC.map(r=>`<tr><td class="lt"><b>${r[0]}</b></td><td style="white-space:nowrap">${r[1]}</td><td class="lt">${r[2]}</td><td class="lt">${r[3]}</td></tr>`).join('')+'<tr class="tot"><td class="lt"><b>하한 합계</b></td><td style="white-space:nowrap">69명</td><td class="lt">메가 제외</td><td class="lt"><b>약 2,546만 원~</b></td></tr></tbody>';
-}
-/* Events & CRM */
-const SEASON=[['사전판매·출시',3,3.99,'key'],['봄 혼수·이사',3,5.99,''],['여름 냄새',6,8.99,''],['추석 선물',8.7,9.35,''],['가을 혼수·이사',9,10.99,''],['연말',11,11.99,'']];
-const EV=[['사전알림 신청','2/15~3/7','관심 고객','사전판매 혜택 알림','신청자 모수','광고·야간 수신동의 분리'],
- ['임직원 사전구매','3/1~3/5','임직원·가족','임직원가 (사내 기준)','초기 후기 · 초기 불량 확인','외부 후기 시 ‘임직원’ 표시'],
- ['사전구매','3/8~3/21','신청자 우선 → 전체','499,000원 + 필터 1세트·연장 보증 (안)','첫 판매 · 리뷰 모수','수량·기간 명시'],
- ['출시 이벤트','3/22~4/4','전체','런칭 라이브 한정 사은품','화제성 · 검색량','라이브 혜택 기간 명시'],
- ['봄 혼수·이사','4/5~5/31','신혼·이사 가구','혼수 패키지 · 오늘의집·29CM 기획전','시즌 매출','예식 5월 최다(12.2%)'],
- ['여름 냄새','6/1~8/31','전체','여름 실측 콘텐츠 + 필터 증정','성수기 점유','냄새 수치는 시험 조건 병기'],
- ['추석 선물','8/23~9/10','선물 구매자','선물 포장 · 메시지 카드','명절 수요','추석 9/15(연휴 9/14~16) 배송 마감 고지'],
- ['가을 혼수·이사','9/20~10/31','신혼·이사 가구','혼수 패키지 2차','시즌 매출','이사 성수기 9~10월'],
- ['연말','11/1~11/30','전체·기존 고객','필터 정기배송 첫 회 혜택','재구매','정기결제 조건 고지']];
-const JR=[['사전알림 신청 즉시','신청 완료 · 사전판매 일정','알림톡','정보','신뢰'],['사전판매 D-3 · D-day','오픈 알림 · 혜택','브랜드 메시지 · 문자','광고 (동의자)','전환'],['주문·배송','주문 확인 · 배송 안내','알림톡','정보','안심'],['수령 D+1','첫 사용 가이드 영상 (넣으면 안 되는 것 포함)','알림톡','정보','오사용·불만 예방'],['D+7','국물·생선 등 사용 팁 · 문의 채널','알림톡','정보','만족'],['D+14','리뷰 요청 + 적립금','브랜드 메시지','광고','리뷰'],['필터 교체 2주 전','교체 안내 / 정기배송 제안 (따로 발송)','알림톡 / 브랜드 메시지','정보 / 광고','재구매'],['D+180','만족도 조사 + 추천 쿠폰','브랜드 메시지','광고','추천'],['동의 후 2년 되기 전','수신동의 사실 재안내 (매체별 동의일)','문자·이메일','법정 안내','준수']];
-const LG=[['광고성 정보 야간 발송','21:00~다음 날 08:00은 별도 사전 동의 필요 → 예약 발송은 09:00 이후','https://www.i-boss.co.kr/ab-6141-74329','정보통신망법 제50조③'],
- ['카카오 브랜드 메시지','광고 메시지는 08:00~20:50에만 발송','https://blog.bizgo.io/howto/spam-message-check/','비즈고 2026.12'],
- ['수신동의 재확인','2년마다 매체별 동의일 안내 · 일괄 유지/철회 기능','https://blog.bizgo.io/howto/spam-message-check/','비즈고 2026.12'],
- ['문자 발송 위탁','2026.10.1부터 전송자격인증 받은 곳에만 위탁 · 위탁자 관리·감독 · 위반 시 3천만 원 이하 과태료','https://www.i-boss.co.kr/ab-6141-74329','정보통신망법 제50조의3'],
- ['협찬·후기 표시','고용·친족 관계, 추첨·우수 후기 같은 미래·조건부 대가도 경제적 이해관계','https://www.ajunews.com/view/20251202085042877','공정위 안내서 2025.12'],
- ['블로그 후기','경제적 이해관계는 제목 또는 첫 부분에 공개 (2024.12.1 시행)','https://eiec.kdi.re.kr/policy/materialView.do?num=259681','공정위 2024.11'],
- ['쇼핑몰 구매평 적립금','일반 구매자의 몰 후기 적립금은 표시 불필요','https://news.tf.co.kr/read/economy/1809883.htm','공정위 안내서(더팩트 2020.8)'],
- ['‘최고·1위’ 표현','광고주가 객관적 근거로 실증 (표시광고법 제5조)','https://www.lawtalk.co.kr/posts/145052','법률 가이드']];
-function renderCRM(){
- const mons=[3,4,5,6,7,8,9,10,11,12],mx=v=>(v-3)/10*100;
- document.getElementById('season').innerHTML=`<div class="sm">${mons.map(m=>`<span>${m}월</span>`).join('')}</div>`+SEASON.map(([t,a,b,k])=>`<div class="sr"><span class="st ${k}" style="left:${mx(a)}%;width:${mx(b)-mx(a)}%">${t}</span></div>`).join('');
- document.getElementById('evT').innerHTML='<thead><tr><th class="lh">이벤트</th><th>기간</th><th class="lh">대상</th><th class="lh">혜택 (안)</th><th class="lh">목표</th><th class="lh">주의</th></tr></thead><tbody>'+EV.map(r=>`<tr><th class="row">${r[0]}</th><td style="white-space:nowrap">${r[1]}</td>${r.slice(2).map(x=>`<td class="lt">${x}</td>`).join('')}</tr>`).join('')+'</tbody>';
- document.getElementById('jrT').innerHTML='<thead><tr><th class="lh">시점</th><th class="lh">메시지</th><th class="lh">채널</th><th>성격</th><th class="lh">목적</th></tr></thead><tbody>'+JR.map(r=>`<tr><th class="row">${r[0]}</th><td class="lt">${r[1]}</td><td class="lt">${r[2]}</td><td><span class="chip ${r[3].startsWith('광고')?'st-warn':r[3].startsWith('정보')?'st-ok':'st-na'}">${r[3]}</span></td><td class="lt">${r[4]}</td></tr>`).join('')+'</tbody>';
- document.getElementById('lgT').innerHTML='<thead><tr><th class="lh">항목</th><th class="lh">기준</th><th class="lh">근거</th></tr></thead><tbody>'+LG.map(r=>`<tr><td class="lt"><b>${r[0]}</b></td><td class="lt">${r[1]}</td><td class="lt"><a href="${r[2]}" target="_blank" rel="noopener">${r[3]}</a></td></tr>`).join('')+'</tbody>';
-}
-function renderLaunch(){renderLaunchFacts();renderSumExtras();renderPosMap();renderGantt();renderDigital();renderInf();renderCRM();}
+ $('gantt').innerHTML=h+'</tbody></table>';}
 
-const GRPS={plan:[['l-sum','결론'],['l-3c','3C·SWOT'],['l-4p','4P'],['l-cal','일정'],['l-dig','디지털'],['l-inf','인플루언서'],['l-crm','이벤트·CRM'],['sources','출처']],
+/* ---------- P6 디지털 ---------- */
+const DIG=[['티징','2/15~3/7','사전알림 모으기',['인스타 릴스','유튜브 쇼츠','네이버 GFA'],'신청 수 · 신청당 비용','디자인 컷 vs 성능 컷 A/B'],
+ ['사전판매','3/8~3/21','예약 전환',['리타겟팅','브랜드검색','쇼핑검색'],'전환율 · 예약 수','신청자 오디언스(동의 범위)'],
+ ['출시','4/5~5/31','판매·리뷰',['검색·쇼핑','메타 전환','크리에이터 광고','지역 타깃'],'ROAS · CPA · 리뷰','크리에이터 콘텐츠 2차 활용'],
+ ['시즌','6월~12월','시즌 선점',['혼수·이사','여름 냄새','추석 선물'],'ROAS · 재구매','시즌 소재·예산 재배분']];
+const KW=[['브랜드','자사 브랜드명','자사 제품명'],['카테고리','음식물처리기','음식물처리기 추천','분쇄건조 음식물처리기'],['보조금','음식물처리기 보조금','OO구 음식물처리기 지원금','소형감량기 지원'],['문제','음식물쓰레기 냄새','초파리'],['시즌','혼수 가전','이사 가전','추석 선물'],['비교','음식물처리기 비교','디자인 음식물처리기']];
+function renderDig(){
+ $('dFunnel').innerHTML=DIG.map(([t,p,g,ch,k,a],i)=>`<div class="dst"><div class="dh"><span>${i+1}</span><b>${t}</b><em>${p}</em></div><div class="dg">${g}</div><div class="dch">${ch.map(c=>`<i>${c}</i>`).join('')}</div><div class="dk"><small>KPI</small>${k}</div><div class="da"><small>매드업</small>${a}</div></div>`).join('');
+ $('roles').innerHTML=[['매드업','매체 운영 · LEVER 소재별 일일 리포트 · 주 1회 소재·예산 제안'],['자사','촬영 원본 · 금지 표현 · 가격·재고 · CRM 데이터'],['공동','픽셀·전환 API·UTM(1월) · 티징 2주 후 KPI 확정']].map(([a,b])=>`<div class="r3"><b>${a}</b><small>${b}</small></div>`).join('');
+ $('phaseBudget').innerHTML=[['티징',15],['사전판매',20],['출시 8주',35],['시즌',30]].map(([k,v])=>`<div class="hbr"><span>${k}</span><i><em style="width:${v/35*100}%"></em></i><b>${v}%</b></div>`).join('');
+ $('brief').innerHTML=chk([['단계별 목표·KPI',''],['타깃','신혼·첫 독립·이사 · 디자인 관여층'],['소재 일정','촬영 1월 중순 · 편집본 2월 초'],['랜딩','사전알림 2/15 · 판매 3/8'],['지역 타깃 규칙','보조금 공고 지역 · 베스트샵 매장 반경'],['금지 표현','‘최고·1위’(실증 전) · 근거 없는 감량률','warn']]);
+ $('kwBox').innerHTML=KW.map(([g,...k])=>`<div class="kwr"><span class="ctag">${g}</span>${k.map(x=>`<span class="kwc">${x}</span>`).join('')}</div>`).join('');}
+
+/* ---------- P7 인플루언서 ---------- */
+const INF=[['하미마미','메가','살림·청소 · 감성 영상','약 278만','2026.1 보도','고급스러운 살림 장면 → 생활 속 디자인','출시 브랜디드 1편 + 쇼츠 2편','30~40대 살림층','견적','https://news.tf.co.kr/read/ogmeta/2280688.htm'],
+ ['정리마켓','매크로','정리·수납','약 72만','2026 보도','공간별 정리 → ‘좁은 주방에 두기’','주방 정리 편 PPL','신혼·이사','견적 (원고료 100만 원~)','https://news.tf.co.kr/read/ogmeta/2280688.htm'],
+ ['ggyonghouse','매크로','셀프 인테리어','40만+','2026.3 보도','리모델링 서사 · 강마루 협업 70만+ 조회','주방 완성 장면 배치','첫 독립·리모델링','견적','https://news.tf.co.kr/read/ogmeta/2307082.htm'],
+ ['귀곰','매크로','생활용품 내돈내산 리뷰','약 50만','2022 보도 · 재확인','음식물처리기 비교 영상 이력 → 성능 검증','제품 제공 · 독립 비교 리뷰','비교 검색층','제품 제공 중심','https://news.tf.co.kr/read/livingculture/1986511.htm'],
+ ['오하셀','마이크로','인테리어 배치·컬러','약 5만','2026.3 보도','시공 없이 공간 바꾸기 → 오브제 제품','유튜브·인스타 1편','인테리어 관여층','10~100만 원','https://news.tf.co.kr/read/ogmeta/2307082.htm']];
+const INFC=[['메가','1명','공개 기준 없음','견적'],['매크로','3명','원고료 100만 원~','300만 원~'],['마이크로','25명','10~100만 원','250만~2,500만 원'],['블로그 체험단','40명','제품 제공','판매가 기준 1,996만 원']];
+function renderInf(){
+ $('tierPyr').innerHTML=[['메가','1명','인지'],['매크로','3명','공감·검증'],['마이크로','25명','릴스·광고 소재'],['체험단','40명','검색 후기']].map(([t,n,r],i)=>`<div class="tp" style="--w:${40+i*20}%"><b>${t} ${n}</b><small>${r}</small></div>`).join('');
+ $('infCards').innerHTML=INF.map(([n,tier,f,sz,dt,why,role,tg,cost,u])=>`<div class="ic"><div class="ich"><a href="${u}" target="_blank" rel="noopener">${n}</a><em class="tag ${tier==='메가'?'warn':tier==='매크로'?'ok':'na'}">${tier}</em></div><div class="icf">${f}</div><div class="icz"><b>${sz}</b><small>${dt}</small></div><div class="icr"><small>이유</small>${why}</div><div class="icr"><small>역할</small>${role}</div><div class="icr"><small>타깃</small>${tg}</div><div class="icc">${cost}</div></div>`).join('')
+  +`<div class="ic more"><div class="ich"><b>마이크로 25명</b><em class="tag na">마이크로</em></div><div class="icf">인스타 신혼·주방 인테리어</div><div class="icr"><small>역할</small>릴스 1편 → 파트너십 광고 소재</div><div class="icc">1인 10만 원대~100만 원+</div></div><div class="ic more"><div class="ich"><b>블로그 체험단 40명</b><em class="tag na">체험단</em></div><div class="icf">네이버 블로그</div><div class="icr"><small>역할</small>한 달 사용기 · 검색 후기</div><div class="icc">제품 제공</div></div>`;
+ $('infCost').innerHTML='<div class="costs">'+INFC.map(([a,b,c,d])=>`<div class="cr"><b>${a}</b><span>${b}</span><small>${c}</small><em>${d}</em></div>`).join('')+'<div class="cr tot"><b>하한 합계</b><span>69명</span><small>메가 제외</small><em>약 2,546만 원~</em></div></div>';
+ $('infCheck').innerHTML=chk([['제품 준비 후 시딩','4월 1주 발송 → 콘텐츠 4/19~5/16 (봄 혼수 피크)'],['경쟁사 협업 이력','잇섭(린클) · 주연(미닉스 PRO) 제외·확인','warn'],['광고 표시','접근성·인식 가능성·명확성·언어 동일성'],['블로그 후기','제목 또는 첫 부분 공개(2024.12.1~)'],['계약 조건 통일','2차 활용·기간·파트너십 광고·수정 범위'],['성능 표현','‘최고’는 시험성적서 확보 후','warn']]);}
+
+/* ---------- P8 이벤트·CRM ---------- */
+const SEASON=[['예약·출시',3,4.4,'key'],['봄 혼수·이사',4.4,5.99,''],['여름 냄새',6,8.99,''],['추석 선물',8.7,9.35,''],['가을 혼수·이사',9.5,10.99,''],['연말',11,11.99,'']];
+const EV=[['Q1','사전알림 신청','2/15~3/7','사전판매 혜택 알림','광고·야간 수신동의 분리'],['Q1','임직원 예약','3/1~3/5','임직원가 · 4월 1주 출고','외부 후기 시 ‘임직원’ 표시'],['Q1','사전판매 (예약)','3/8~3/21','499,000원 + 필터 1세트·연장 보증(안)','출고일(4월 1~2주) 명시'],
+ ['Q2','출시 이벤트','4/5~4/18','런칭 라이브 · 베스트샵 전시 오픈','혜택 기간 명시'],['Q2','봄 혼수·이사','4/19~5/31','혼수 패키지 · 베스트샵 주방 패키지 상담','예식 5월 최다'],['Q2','보조금 시즌','공고 시','지역 타깃 · 계산기 · 서류 키트','인증 후에만'],
+ ['Q3','여름 냄새','6/1~8/31','여름 실측 콘텐츠 + 필터 증정','시험 조건 병기'],['Q3','추석 선물','8/23~9/10','선물 포장 · 메시지 카드','추석 9/15 배송 마감 고지'],
+ ['Q4','가을 혼수·이사','9/20~10/31','혼수 패키지 2차','이사 성수기 9~10월'],['Q4','연말','11/1~11/30','필터 정기배송 첫 회 혜택','정기결제 조건 고지']];
+const JR=[['신청 즉시','신청 완료 · 일정','알림톡','정보'],['예약 D-3·D-day','오픈 알림 · 혜택','브랜드 메시지','광고'],['예약 후','출고일 안내 (4월 1~2주)','알림톡','정보'],['수령 D+1','첫 사용 영상 · 보조금 서류 키트','알림톡','정보'],['D+7','국물·생선 사용 팁','알림톡','정보'],['D+14','리뷰 요청 + 적립금','브랜드 메시지','광고'],['필터 2주 전','교체 안내 / 정기배송 제안','알림톡 / 브랜드 메시지','정보·광고'],['D+180','만족도 + 추천 쿠폰','브랜드 메시지','광고'],['동의 2년 되기 전','수신동의 재안내','문자·이메일','법정']];
+const LG=[['🌙','야간 광고 발송','21:00~08:00은 별도 동의','https://www.i-boss.co.kr/ab-6141-74329','정보통신망법 제50조③'],['💬','카카오 브랜드 메시지','광고는 08:00~20:50만','https://blog.bizgo.io/howto/spam-message-check/','비즈고 2026.12'],['🔁','수신동의 재확인','2년마다 매체별 동의일 안내','https://blog.bizgo.io/howto/spam-message-check/','비즈고 2026.12'],['📨','문자 발송 위탁','2026.10.1~ 전송자격인증 업체만 · 과태료 3천만 원 이하','https://www.i-boss.co.kr/ab-6141-74329','정보통신망법'],['🏷','협찬·후기 표시','고용관계 · 추첨·우수 후기도 경제적 이해관계','https://www.ajunews.com/view/20251202085042877','공정위 안내서 2025.12'],['📝','블로그 후기','제목 또는 첫 부분 공개','https://eiec.kdi.re.kr/policy/materialView.do?num=259681','공정위 2024.11'],['🛒','몰 구매평 적립금','일반 구매자 후기 적립금은 표시 불필요','https://news.tf.co.kr/read/economy/1809883.htm','공정위 안내서'],['🥇','‘최고·1위’','광고주가 객관적 근거로 실증','https://www.lawtalk.co.kr/posts/145052','표시광고법 제5조']];
+function renderCRM(){const mx=v=>(v-3)/10*100;
+ $('season').innerHTML=`<div class="sm">${[3,4,5,6,7,8,9,10,11,12].map(m=>`<span>${m}월</span>`).join('')}</div>`+SEASON.map(([t,a,b,k])=>`<div class="sr"><span class="st2 ${k}" style="left:${mx(a)}%;width:${mx(b)-mx(a)}%">${t}</span></div>`).join('');
+ $('evCards').innerHTML=['Q1','Q2','Q3','Q4'].map(q=>`<div class="evq"><div class="evh">${q}</div>${EV.filter(e=>e[0]===q).map(([_,t,p,b,c])=>`<div class="evc"><div><b>${t}</b><em>${p}</em></div><span>${b}</span><small>⚠ ${c}</small></div>`).join('')}</div>`).join('');
+ $('journey').innerHTML=JR.map(([t,m,c,k])=>`<div class="js"><div class="jt">${t}</div><div class="jd ${k.startsWith('광고')?'ad':k==='법정'?'law':''}"></div><b>${m}</b><small>${c}</small><em class="tag ${k.startsWith('광고')?'warn':k==='법정'?'na':'ok'}">${k}</em></div>`).join('');
+ $('legal').innerHTML=LG.map(([ic,t,s,u,src])=>`<div class="lgc"><span class="lic">${ic}</span><div><b>${t}</b><small>${s}</small><a href="${u}" target="_blank" rel="noopener">${src}</a></div></div>`).join('');}
+function renderLaunch(){renderSum();renderC3();renderP4();renderSub();renderLG();renderGantt();renderDig();renderInf();renderCRM();}
+
+const GRPS={plan:[['l-sum','결론'],['l-3c','3C·SWOT'],['l-4p','4P'],['l-sub','보조금 지도'],['l-lg','베스트샵'],['l-cal','일정'],['l-dig','디지털'],['l-inf','인플루언서'],['l-crm','이벤트·CRM'],['sources','출처']],
  ana:[['summary','요약'],['spec','스펙'],['price','가격'],['usp','USP'],['pdp','PDP'],['fact','검증'],['proposal','제안'],['sources','출처']]};
 const inGrp=(g,k)=>GRPS[g].some(x=>x[0]===k);
 const H0=location.hash.slice(1);
